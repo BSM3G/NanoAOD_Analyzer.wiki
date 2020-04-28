@@ -1,0 +1,1 @@
+Here a more detailed description of the configuration files is given. We focus on those options that might be confusing to Analyzer users.

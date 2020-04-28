@@ -1,4 +1,4 @@
-Here a more detailed description of the configuration files is given. We focus on those options that might be confusing to Analyzer users.
+Here a more detailed description of the configuration files is given. We focus on those options that have been recently implemented or that might be confusing to Analyzer users.
 
 ### Output files
 Let's understand first the structure of our output files. After you run the Analyzer, you can explore what is in the output file by running:
@@ -35,3 +35,129 @@ Currently, the relevant configuration files in the analyzer are:
 | | `FatJet_info.in` | `MuonTau_info.in` | | |  
 
 The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reasons but are not part of the latest version of the Analyzer.
+
+***
+
+## General
+
+### Cuts.in
+This file gives all of the multiplicity cuts that are made in the code.  The order of the cuts can be changed. The first variable is the name that corresponds to the CUTS enum value that holds the number of "good" particles that correspond to the name.  These are defined in the map called "cut_num" in `src/Analyzer.cc`. The next two numbers are the minimum and maximum number of particles allowed.  -1 corresponds to infinity, i.e.,
+```
+NParticleA 2 -1
+```
+means the particle "ParticleA" must have at least 2 particles. The cuts are applied cumulatively, so after a cut, only events that passed that cut will be considered in the next cut. If you want to see the histograms after a specific multiplicity cut, you can make that cut into a folder by putting `***` before the cut name.  The folder will hold histograms that were filled AFTER the cut is applied, i.e.
+```
+***NParticleB 0 0
+```
+means a folder with histograms filled after the cut of have exactly 0 of "ParticleB". In order to apply a cut on the MET, the option `METCut` should be set up as follows:
+``` 
+METCut 1 -1
+```
+The details related to this cut are stored in `Run_info.in`.
+
+### Run_info.in
+This file includes several options that apply globally to all events. Everything is under the block called `Run`. 
+Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation. In the latest version of the Analyzer we have several new options:
+#### Special MC PU Calculation (2017 MC) 
+These were implemented to derive specific pileup weights for each 2017 NanoAODv6 MC sample. If you want to use this functionality, you need. to set the first option to true and the second will read the name of the root file (located in the `Pileup` directory) that containes the nTruePU distributions for each MC sample. 
+```
+SpecialMCPUCalculation true
+SpecialMCPUHistos new_mc2017_pileupReweighting_NanoAODv6.root
+```
+The available files follow the name convention `new_mc2017_pileupReweighting_NanoAODv6XX.root`. Two things to take into account:
+* If you want to run using this function interactively, you need to name your output file in a way that the name of the MC sample is included, because the histogram that is read is based on the output file name, for example:
+```
+./Analyzer -in root://cmsxrootd.fnal.gov///store/mc/RunIIFall17NanoAODv6/TTToSemiLeptonic_TuneCP5_PSweights_13TeV-powheg-pythia8/NANOAODSIM/PU2017_12Apr2018_Nano25Oct2019_102X_mc2017_realistic_v7-v1/110000/0BD5AC15-90E4-AC47-BFBE-023E726B75CE.root -out TTToSemiLeptonic.root -t
+```
+   This will be improved in future versions of the analyzer. However, it is not necessary to worry about this when submitting jobs to the LPC cluster, since output files are by default named based on the input sample name.
+* **Make sure that when you run over data, this option is set to `false`**.
+
+#### Data specific cuts
+When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true
+```
+FilterDataByGoldenJSON true
+```
+Some special cases may not need filtering, so you can turn this filter off.
+
+#### MC gen-level cuts
+If you want to apply a cut on HT, for example, for the inclusive DY+Jets and W+Jets samples to obtain the low HT bin, the relevant block is:
+```
+DiscrByGenHT false
+LowerGenHtCut 0.0
+UpperGenHtCut 100.0
+```
+Some cuts to the gen-level dilepton mass can be applied at gen-level with the function `Analyzer::initializeMCSelection`. This has been made optional with the option
+```
+InitializeMCSelection false
+```
+#### Triggers
+The options you need to apply trigger requirements for that are the following:
+```
+Trigger1FirstRequirement HLT_IsoMu24
+Trigger1SecondRequirement HLT_IsoMu24
+```
+You can use `Trigger1SecondRequirement` to set a different trigger name in the case you are performing trigger efficiency studies. Otherwise, keep both requirements set to the same name. 
+Also, if you want to get select all events that fire a trigger that starts with `HLT_IsoMu2` (`HLT_IsoMu21`, `HLT_IsoMu22`, `HLT_IsoMu24`, etc), you can simply put:
+```
+Trigger1FirstRequirement HLT_IsoMu2
+Trigger1SecondRequirement HLT_IsoMu2
+```
+The full list of triggers loaded for the trigger requirements will be printed each time you run the analyzer before looping over all events.
+
+#### MET filters
+Now you can apply MET filters turning on the following option
+```
+ApplyMetFilters true
+```
+
+### Gen_info.in
+New options have been added to apply gen-level cuts to hadronic tau candidates:
+```
+DiscrHadTauByPtAndEta true
+HadTauPtCut   18.0  9999.9
+HadTauEtaCut  2.4
+DiscrByTauDecayMode false
+TauDecayModes		0    15          
+```
+For the decay modes, all numbers between 0 and 15 are considered (this is a pair-valued cut). To know the meaning of each number, check the `GenVisTau_status` branch description [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau). If you want a specific code, just set both values of the pair to the same code (for example, `TauDecayModes		1    1`).
+You can also apply mother ID requirements for gen-level electrons and muons. This is also a pair-valued cut.
+```
+DiscrLightLepByMotherID 0
+LightLepMotherIDs 23. 24.
+```
+***
+
+## Particle definition
+The usage of these configuration files remains the same for Electrons, Muons and FatJets. Below the changes to the `Tau_info.in` and `Jet_info.in` files.
+
+### Tau_info.in
+In the `Electron_info.in` and `Muon_info.in`, the isolation requirement is applied using the option
+```
+DoDiscrByIsolation 1
+IsoSumPtCutValue 0.0 0.15
+```
+where `IsoSumPtCutValue` is a pair-valued cut, with the first element being the _minimum isolation_ cone radius and the second element the _maximum isolation_ cone radius. 
+
+In `Tau_info.in` this cut is applied in a slightly different way:
+```
+DoDiscrByIsolation true
+DiscrByMinIsolation 16  
+DiscrByMaxIsolation 2
+FlipIsolationRequirement false
+```
+For taus, we use the tau ID isolation working points (discriminator against jets), where tighter isolation equals a reduced isolation cone radius and looser isolation means a wider cone:
+![tauisonewAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/newtauisosmall.png)
+In the example above, 16 = Medium and 2 = VVLoose. When you perform studies that require this cut, make sure that you use the minimum and maximum isolation in the right order, to avoid confusions. **This explanation applies to versions of the Analyzer released after April 2020**. 
+
+***IMPORTANT NOTE:*** Before May 2020, the _minimum isolation_ represented the _looser_ isolation working point and the _maximum isolation_ corresponded to the _tighter_ isolation working point. If you have performed or are performing any studies with versions of the Analyzer prior to this date, this is the convention you were/should be using (min. iso. = looser WPs, max. iso. = tighter WPs). Version of the Analyzer after May 2020, use the convention explained in the diagram above. Please, make sure you are using the correct one. Read the reminder of the information taking that into consideration. 
+
+Also, there is an additional option that allows to flip the isolation requirement (`FlipIsolationRequirement`).
+Let's say you only need to apply a single isolation cut (for example, for tau ID efficiency studies). Then the only cut you should modify is `DiscrByMinIsolation`, since `DiscrByMaxIsolation` will be ignored.
+Now, if you want to do data-driven background estimations (for example, QCD), where you want to calculate tight-to-loose ratio. This requires to flip the tau isolation requirement. Then you need to: 
+1. Set the `FlipIsolation` flag to `true`.
+2. Keep the nominal tau isolation cut in `DiscrByMinIsolation`, like in the case you only care about a single isolation cut. Usually here you will put the tighter requirement. In this example, we want min. iso. to be `Tight`.
+3. Change the `DiscrByMaxIsolation` requirement to the WP that you want to "flip" to. In our example, we want max. iso. to be `Loose`.
+
+What the Analyzer will do when the `FlipIsolation` flag is `true` is to get **all tau candidates that fail the min. iso. requirement and pass the max. iso. requirement**, which is exactly what we need. 
+
+### Jet_info.in

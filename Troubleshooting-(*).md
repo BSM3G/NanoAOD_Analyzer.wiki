@@ -1,7 +1,7 @@
 This page is mostly based on a document written for previous versions of the Analyzer (old README.md file). New information will become available as issues appear and get fixed. 
 
 ***
-
+## README.md (outdated)
 If you have problems at compilation, you might want to compile with debug flags and get the debug symbols. In your Analyzer directory type:
 ```
 make clean 

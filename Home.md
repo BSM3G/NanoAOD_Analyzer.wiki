@@ -9,7 +9,8 @@ If you have suggestions or need more information, please contact any of us: Bran
 ***
 
 ### Basics
-Log ins
+
+At the moment we run our Analyzer framework at the Fermilab LPC cluster. To set up your computing accounts for the first time, grid certificates, etc., follow the instructions here.
 
 ***
 

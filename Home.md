@@ -10,7 +10,7 @@ If you have suggestions or need more information, please contact any of us: Bran
 
 ### Basics
 
-At the moment we run our Analyzer framework at the Fermilab LPC cluster. To set up your computing accounts for the first time, grid certificates, etc., follow the instructions here.
+At the moment we run our Analyzer framework at the Fermilab LPC cluster. Instructions on how to use the Analyzer framework there can be found at the [NanoAOD Submission wiki page](https://github.com/VandyHEP/NanoAOD_Submission_052019/wiki).
 
 ***
 

@@ -131,6 +131,8 @@ LightLepMotherIDs 23. 24.
 The usage of these configuration files remains the same for Electrons, Muons and FatJets. Below the changes to the `Tau_info.in` and `Jet_info.in` files.
 
 ### Tau_info.in
+
+#### Isolation
 In the `Electron_info.in` and `Muon_info.in`, the isolation requirement is applied using the option
 ```
 DoDiscrByIsolation 1
@@ -149,7 +151,9 @@ For taus, we use the tau ID isolation working points (discriminator against jets
 ![tauisonewAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/newtauisosmall.png)
 In the example above, 16 = Medium and 2 = VVLoose. When you perform studies that require this cut, make sure that you use the minimum and maximum isolation in the right order, to avoid confusions. **This explanation applies to versions of the Analyzer released after April 2020**. 
 
-***IMPORTANT NOTE:*** Before May 2020, the _minimum isolation_ represented the _looser_ isolation working point and the _maximum isolation_ corresponded to the _tighter_ isolation working point. If you have performed or are performing any studies with versions of the Analyzer prior to this date, this is the convention you were/should be using (min. iso. = looser WPs, max. iso. = tighter WPs). Version of the Analyzer after May 2020, use the convention explained in the diagram above. Please, make sure you are using the correct one. Read the reminder of the information taking that into consideration. 
+***IMPORTANT NOTE:*** Before May 2020, the _minimum isolation_ represented the _looser_ isolation working point and the _maximum isolation_ corresponded to the _tighter_ isolation working point:
+![oldtauisoAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/oldtauisosmall.png)
+If you have performed or are performing any studies with versions of the Analyzer prior to this date, this is the convention you were/should be using (min. iso. = looser WPs, max. iso. = tighter WPs). Version of the Analyzer after May 2020, use the convention explained in the diagram above. Please, make sure you are using the correct one. Read the reminder of the information taking that into consideration. 
 
 Also, there is an additional option that allows to flip the isolation requirement (`FlipIsolationRequirement`).
 Let's say you only need to apply a single isolation cut (for example, for tau ID efficiency studies). Then the only cut you should modify is `DiscrByMinIsolation`, since `DiscrByMaxIsolation` will be ignored.
@@ -160,4 +164,40 @@ Now, if you want to do data-driven background estimations (for example, QCD), wh
 
 What the Analyzer will do when the `FlipIsolation` flag is `true` is to get **all tau candidates that fail the min. iso. requirement and pass the max. iso. requirement**, which is exactly what we need. 
 
+#### Tau identification algorithms
+
+The current recommended identification algorithm is `DeepTauIDv2p1`. Up to April 2020, only the MVA-based ID was implemented in the framework. For versions on or after May 2020, the DeepTauID is available. For this, a new block was created in the `Tau_info.in` file:
+```
+//////////////////////////////
+             TauID
+////////////////////////////
+
+TauIDAlgorithm Tau_idDeepTau2017v2p1
+```
+The available options are: `Tau_idDeepTau2017v2p1` to use DeepTau or `Tau_idMVAoldDM2017v2` to use the latest MVA-based ID. If you don't have this block in your config file, the MVA-based ID will be set up by default.
+The idea of creating a new block is to include more options for future versions of the Analyzer.
+
 ### Jet_info.in
+Between 2016 and 2017-2018 the jet ID requirements changed. In 2016, the recommendation is to use Loose jet ID whereas for 2017 and 2018 the Tight jet ID is recommended. Therefore, a new option that allows to select Tight ID was added under all blocks in `Jet_info.in`:
+```
+ApplyLooseID 1
+ApplyTightID 0
+```
+Only one of these can be set to 1 (true).
+
+Most part of the changes are related to b-jets. Since new algorithms besides CSVv2 are now available, the user can choose in this configuration file the desired one for their studies. The relevant options are:
+```
+ApplyJetBTaggingCSVv2 0 
+ApplyJetBTaggingDeepCSV 1
+ApplyJetBTaggingDeepFlav 0
+```
+These substitute the old `ApplyJetBTagging` option. Also, two new options are added: 
+```
+JetBTaggingWP   medium
+JetBTaggingCut  0.6321
+MatchBToGen     0
+UseBtagSF       1
+BtagSFCSVfile   DeepCSV_94XSF_WP_V4_B_F.csv
+RemoveBJetsFromJets 0
+```
+`JetBTaggingWP` accepts the name of the working point you are using to correctly set up the b-tagging scale factor readers in the analyzer. This option is independent of `JetBTaggingCut`, which you still have to setup manually according to the working point definitions given by the BTag POG. `BtagSFCSVFile` corresponds to the name of the CSV file (also provided by the BTag POG) that contains the formulas for the b-tagging scale factors. This file must live under the `Pileup` directory of the Analyzer.

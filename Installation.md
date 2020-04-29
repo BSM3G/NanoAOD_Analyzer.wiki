@@ -68,6 +68,28 @@ There are three main components of the Analyzer
 * `PartDet/`: In this folder reside all the configuration files where the analyzed objects are defined, event selections and output distributions are set up.
 * `Pileup/`: Pileup distributions for data and MC are stored, as well as the golden JSON files for each data-taking campaign and files related to different corrections like b-tagging scale factors.
 
+### Additional notes
+#### Data filtering
+Into this framework, there is a filter for the data. This is because good run and luminosity sections are not selected already in the nanoAOD datasets. In the latest version of the Analyzer, the year corresponding to the data/MC being analyzed is an input argument that will automatically take care of reading the right golden JSON file (which keeps track of the good parts of the data). In the Analyzer, this is done by the new [Analyzer::checkGoodRunsAndLumis](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/src/Analyzer.cc#L560) function called in Analyzer::preprocess. Please read the notes to follow:
+
+-   In `Analyzer/Pileup`, there is a file called `json2016.txt`. This file has the good run and luminosity section bounds for 2016 data.
+    -   This file is in a format that is usable for the filter. That is, it is a series of numbers separated by commas.
+    -   The first number in the line is the run number.
+    -   The subsequent numbers in each line define the luminosity bounds that are good. That is, consider the following:
+        -   Example: 112500,17,20,41,57: Run 112500 has good luminosity
+            sections from 17 to 20, inclusive, and 41 to 57, inclusive.
+
+#### Pileup weights
+-   The current good Pileup files for the various runs have been added to Analyzer/Pileup. Thanks to Brandon for gathering these:
+
+| Year| Data (nom) | Data (wgts down) | Data (wgts up) | MC |
+| ----- | ----- | ----- | ----- | ----- | 
+| 2016 | PileUpReweighting2016.root | PileUpReweighting2016Do.root | PileUpReweighting2016Up.root | mc2016\_pileup\_Dec2018reReco.root |
+| 2017 | PileUpReweighting2017.root | PileUpReweighting2017Do.root | PileUpReweighting2017Up.root | mc2017\_pileup\_Dec2018reReco.root |
+| 2018 | PileUpReweighting2018.root | PileUpReweighting2018Do.root | PileUpReweighting2018Up.root | mc2018\_pileup\_Dec2018reReco.root |
+  
+(*) **About 2017 MC pileup weights**: Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017\_pileup\_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this and it is discussed [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#special-mc-pu-calculation-2017-mc).
+
 ### Running interactively
 To test that your Analyzer is working properly before submitting any jobs to the grid, check that the cuts you set up in the configuration files are being applied correctly, etc., you can run the Analyzer interactively with:
 ```

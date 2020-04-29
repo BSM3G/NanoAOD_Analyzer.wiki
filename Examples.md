@@ -157,4 +157,4 @@ new TBrowser
 ```
 Explore the structure of the output file as well as the distributions inside of each folder. Try to make sense of them and make sure to understand the information there. Once you feel comfortable, you are ready to run this exercise on a larger scale, i.e., on the LPC cluster. 
 ### Running on the LPC cluster
-The continuation of this exercise is to run over a full set of MC samples using the Submission framework. The instructions to do se can be found [here](https://github.com/VandyHEP/NanoAOD_Submission_052019/wiki/Examples). 
+The continuation of this exercise is to run over a full set of MC samples using the Submission framework. The instructions to do so can be found [here](https://github.com/VandyHEP/NanoAOD_Submission_052019/wiki/Examples). 

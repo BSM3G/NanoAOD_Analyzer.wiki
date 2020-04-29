@@ -10,14 +10,16 @@ For the instructions below, we assume you already have an LPC account. From your
 ssh -XYt <username>@cmslpc-sl7.fnal.gov
 cd ~/nobackup
 ```
+*The architecture that we use now must be compatible with sl7, not sl6.*
 * Get a new CMS environment:
 ```
-export SCRAM_ARCH=slc7_amd64_gcc630
-source /cvmfs/cms.cern.ch/cmsset_default.sh
+export SCRAM_ARCH=slc7_amd64_gcc630            # Makes sure you have the proper CMS environment variables (*)
+source /cvmfs/cms.cern.ch/cmsset_default.sh    # This sets-up an appropriate CMS environment with which to run the steps to follow.
 cmsrel CMSSW_10_2_18
 cd CMSSW_10_2_18/src
-cmsenv
+cmsenv                                         # This executes proper CMS environment variables once more.
 ```
+(*) This is the equivalent of executing `cmsenv` in the `src/` directory of your CMSSW release. If this doesn’t work, it might be because you are using a different shell. Check your shell, and in that case, you might source the file `cmsset_default.csh`.
 ### Setting up your GitHub account
 If you **do not have** a GitHub account:
 * Go to [github.com](github.com) and create a new account: acquire a username and password to go with said account.
@@ -27,7 +29,12 @@ If you **do not have** a GitHub account:
 * In case you don't have ssh keys, generate a new one: `ssh-keygen -t rsa -C <email>`
 * Hit enter when prompted to select file save location.
 * Enter and establish a passphrase. Write down and keep this information in a secure place.
-* Add the new ssh key to GitHub following the instructions [here](https://help.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account).
+* Add the new ssh key to [GitHub](https://help.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account):
+   -   Navigate to Account Settings.
+   -   Click “SSH Keys” on left sidepanel.
+   -   Click “Add SSH Key.”
+   -   Copy the contents of id\_rsa.pub to the “Key” field. Make sure you do not include line return characters in the copy-paste. Get rid of those, for otherwise, GitHub will not recognize your key as valid.
+   -   Add key.
 
 When you get your GitHub account or if you **already have** one:
 * Configure your GitHub username at LPC: 
@@ -50,7 +57,7 @@ git clone https://github.com/VandyHEP/NanoAOD_Analyzer.git
 cd NanoAOD_Analyzer/
 make -j8
 ```
-
+This builds the objects that are in the `src/` directory of the Analyzer. The `j8` option specifies that you build with 8 cores. Let’s say that you make a change later on to `src/Analyzer.cc`. Before running the Analyzer, you must build it again to see (1) if errors in your new code arise and (2) how the new code is reflected in the output. So, you’d execute `make` again.
 ***
 
 ## Running the NanoAOD Analyzer 
@@ -79,7 +86,7 @@ Here, since my input file corresponds to the 2016 MC campaign, I did not specify
 ./Analyzer -in root://cmsxrootd.fnal.gov///store/mc/RunIIFall17NanoAODv6/TTToSemiLeptonic_TuneCP5_PSweights_13TeV-powheg-pythia8/NANOAODSIM/PU2017_12Apr2018_Nano25Oct2019_102X_mc2017_realistic_v7-v1/110000/0BD5AC15-90E4-AC47-BFBE-023E726B75CE.root -out test.root -y 2017 -C MyPartDet -t
 ```
 ### Examples
-We compiled a simple example to help you get acquainted with the framework: a **Z->mumu control region** that we also refer to as a _standard candle_. Check the Examples page to do this exercise.
+We compiled a simple example to help you get acquainted with the framework: a **Z->mumu control region** that we also refer to as a _standard candle_. Check the [Examples page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Examples) to do this exercise.
 
 ### Running the NanoAOD Analyzer on the LPC cluster
 Before starting submitting jobs to the LPC cluster, we recommend to get yourself familiar with the Analyzer framework by doing one of the following examples and run them interactively. When you feel confident and ready to start working in your analysis, please refer to the instructions found at the [NanoAOD Submission wiki page](https://github.com/VandyHEP/NanoAOD_Submission_052019/wiki).

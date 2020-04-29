@@ -34,7 +34,7 @@ Currently, the relevant configuration files in the analyzer are:
 | | `Jet_info.in` | `MuonElectron_info.in` | | | 
 | | `FatJet_info.in` | `MuonTau_info.in` | | |  
 
-The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reasons but are not part of the latest version of the Analyzer.
+The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reasons but are not part of the latest version of the Analyzer. The descriptions below highlight the main changes to several of these files.
 
 ***
 

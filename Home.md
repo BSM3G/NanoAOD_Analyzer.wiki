@@ -30,3 +30,6 @@ A detailed description of the options in each configuration file can be found in
 There is an option to run a Special Analyzer, which uses most of the functionalities of the main framework but that can be modified by the user to create simpler analysis or add new functionalities that do not exist currently in the main framework. If you are interested in using this option, please check the [Special Analyzer page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Special-Analyzer).
 
 ## Useful links
+* NanoAOD documentation: 
+  - [https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookNanoAOD](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookNanoAOD)
+  - [https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html)

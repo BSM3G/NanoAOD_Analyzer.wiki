@@ -2,6 +2,8 @@ In this page you will find some examples that can help you understand how to int
 
 ## Example 0: Z->mu^{+}mu^{-} control region (standard candle)
 
+_Author_: Savanna Starko (savanna.r.starko@vanderbilt.edu).
+
 In order to test the framework, this exercise is written with the standard candle Z->mu+mu- in mind as an example exercise. If you have another control region in mind, set your PartDet files, and skip to the end of this exercise. 
 ### Setting up your configuration files
 -   **Navigate to `NanoAOD_Analyzer/PartDet`.**

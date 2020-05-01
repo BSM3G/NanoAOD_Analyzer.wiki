@@ -14,12 +14,12 @@ At the moment we run our framework at the Fermilab LPC cluster. Instructions on 
 ## Advanced topics
 
 ### NanoAOD Analyzer versions (under construction)
-**Latest NanoAOD Analyzer version updated on: <month> <day>, <year>.**
+**Latest NanoAOD Analyzer version (master) updated on: April 30, 2020.**
 
 To make sure you are working with the latest version, type the following commands in your `NanoAOD_Analyzer` directory:
 ```
-git pull 
 git checkout master
+git pull 
 ```
 To know what are the latest modifications, check the [Update notes page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Update-notes).
 

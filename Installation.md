@@ -13,7 +13,7 @@ cd ~/nobackup
 *The architecture that we use now must be compatible with sl7, not sl6.*
 * Get a new CMS environment:
 ```
-export SCRAM_ARCH=slc7_amd64_gcc630            # Makes sure you have the proper CMS environment variables (*)
+export SCRAM_ARCH=slc7_amd64_gcc700            # Makes sure you have the proper CMS environment variables (*)
 source /cvmfs/cms.cern.ch/cmsset_default.sh    # This sets-up an appropriate CMS environment with which to run the steps to follow.
 cmsrel CMSSW_10_2_18
 cd CMSSW_10_2_18/src
@@ -39,7 +39,7 @@ If you **do not have** a GitHub account:
 When you get your GitHub account or if you **already have** one:
 * Configure your GitHub username at LPC: 
 ```
-git config -global user.github <username>
+git config --global user.github <username>
 ```
 * Set up the CMSSW Git repository. This will be helpful if you need to checkout CMSSW packages later: 
 ```

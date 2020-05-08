@@ -40,6 +40,8 @@ When you get your GitHub account or if you **already have** one:
 * Configure your GitHub username at LPC: 
 ```
 git config --global user.github <username>
+git config --global user.name '<your name> <your last name>'
+git config --global user.email '<your e-mail>'
 ```
 * Set up the CMSSW Git repository. This will be helpful if you need to checkout CMSSW packages later: 
 ```

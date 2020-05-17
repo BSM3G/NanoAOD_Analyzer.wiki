@@ -1,6 +1,33 @@
 This page is mostly based on a document written for previous versions of the Analyzer (old README.md file). New information will become available as issues appear and get fixed. 
 
 ***
+
+## Possible errors 
+In this section, some errors you can find during installation and how to solve them. If you don't see yours here, contact the team for help providing as much information as possible and how the issue was fixed. The intention is to make a bank of errors and solutions in this page accessible to all users.
+
+---
+### Installation
+#### 1. Special analyzer
+**Issue**: After building the Analyzer with `make -j8`, you see the following error:
+```
+src/main.cc:5:21: fatal error: AFSpecAna/SpechialAnalysis.h: No such file or directory
+ #include QUOTE(MYANA)
+                     ^
+compilation terminated.
+make: *** [Makefile:98: obj/main.o] Error 1
+```
+**Possible cause**: You have set in your bash `export MYANA=AFSpecAna` (this also includes your `~/.bashrc` or `~/.bash_profile` files).
+
+**Solution**: 
+ - You have to provide a AFSpecAna/SpechialAnalysis.h or,
+ - Set the environment variable `MYANA` to the default SpecialAnalyzer included in your installation, if you don't want to use this functionality. 
+```
+export MYANA=SpecialAna
+```
+For more information about the SpecialAnalyzer, see this [page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Special-Analyzer).
+
+***
+
 ## README.md (outdated)
 If you have problems at compilation, you might want to compile with debug flags and get the debug symbols. In your Analyzer directory type:
 ```

@@ -14,7 +14,7 @@ At the moment we run our framework at the Fermilab LPC cluster. Instructions on 
 ## Advanced topics
 
 ### NanoAOD Analyzer versions
-**Latest NanoAOD Analyzer version (master) updated on: April 30, 2020.**
+**Latest NanoAOD Analyzer version (master) updated on: May 17, 2020.**
 
 To make sure you are working with the latest version, type the following commands in your `NanoAOD_Analyzer` directory:
 ```

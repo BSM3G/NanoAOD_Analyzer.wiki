@@ -78,7 +78,10 @@ When you are running over data samples, you most likely need to filter them by g
 FilterDataByGoldenJSON true
 ```
 Some special cases may not need filtering, so you can turn this filter off.
-
+In 2018, data-taking was affected by the HEM 15/16 failure ([*](https://indico.cern.ch/category/10470/)). Therefore, a new function was added to veto events that contain jets in the HEM regions affected both in data and MC. To (de)activate it, you need to turn the following flag to (false) true:
+```
+ApplyHEMVeto2018 true
+``` 
 #### MC gen-level cuts
 If you want to apply a cut on HT, for example, for the inclusive DY+Jets and W+Jets samples to obtain the low HT bin, the relevant block is:
 ```
@@ -86,23 +89,67 @@ DiscrByGenHT false
 LowerGenHtCut 0.0
 UpperGenHtCut 100.0
 ```
-Some cuts to the gen-level dilepton mass can be applied at gen-level with the function `Analyzer::initializeMCSelection`. This has been made optional with the option
+Also, a new function has been added to exclusively filter DY+Jets MC samples by dilepton mass at gen-level. To turn on/off this functionality, you need the following options:
+```
+DiscrByGenDileptonMass false
+GenDilepMassRange 80.0 100.0
+```
+The function will only apply the filter to DY+Jets samples. In case you have this flag on and you run over non-DY+Jets samples, the filter will not be applied.
+
+In an old implementation of the code, some cuts to the gen-level dilepton mass could be applied at gen-level with the function `Analyzer::initializeMCSelection`. This has been made optional with the option
 ```
 InitializeMCSelection false
 ```
+since a new functionality has been added to perform the same task, *we recommend to have this flag always set to false*.
 #### Triggers
 The options you need to apply trigger requirements for that are the following:
 ```
 Trigger1FirstRequirement HLT_IsoMu24
 Trigger1SecondRequirement HLT_IsoMu24
+UseTriggerWildcard true
 ```
 You can use `Trigger1SecondRequirement` to set a different trigger name in the case you are performing trigger efficiency studies. Otherwise, keep both requirements set to the same name. 
-Also, if you want to get select all events that fire a trigger that starts with `HLT_IsoMu2` (`HLT_IsoMu21`, `HLT_IsoMu22`, `HLT_IsoMu24`, etc), you can simply put:
+
+Also, if you want to get select all events that fire a trigger that starts with `HLT_IsoMu2` (`HLT_IsoMu21`, `HLT_IsoMu22`, `HLT_IsoMu24`, etc), you need to set the new flag ``UseTriggerWildcard``` to true. Otherwise, the code will only loop over the triggers that match exactly the names provided. The full list of triggers loaded for the trigger requirements will be printed each time you run the analyzer before looping over all events.
+
+**Example 1**:
+ - Config file:
 ```
-Trigger1FirstRequirement HLT_IsoMu2
-Trigger1SecondRequirement HLT_IsoMu2
+Trigger1FirstRequirement HLT_IsoMu24
+Trigger1SecondRequirement HLT_IsoMu27
+UseTriggerWildcard false                   <------ wildcard off! 
 ```
-The full list of triggers loaded for the trigger requirements will be printed each time you run the analyzer before looping over all events.
+ - Triggers to be probed (printout):
+```
+Full list of triggers to be probed: 
+HLT_IsoMu24
+HLT_IsoMu27
+```
+
+**Example 2**:
+ - Config file:
+```
+Trigger1FirstRequirement HLT_IsoMu24
+Trigger1SecondRequirement HLT_IsoMu27
+UseTriggerWildcard true                   <------ wildcard on!
+```
+ - Triggers to be probed (printout):
+```
+Full list of triggers to be probed: 
+HLT_IsoMu24
+HLT_IsoMu24_eta2p1
+HLT_IsoMu24_eta2p1_MediumChargedIsoPFTau35_Trk1_TightID_eta2p1_Reg_CrossL1
+HLT_IsoMu24_eta2p1_MediumChargedIsoPFTau35_Trk1_eta2p1_Reg_CrossL1
+HLT_IsoMu24_eta2p1_MediumChargedIsoPFTau50_Trk30_eta2p1_1pr
+HLT_IsoMu24_eta2p1_MediumChargedIsoPFTauHPS35_Trk1_eta2p1_Reg_CrossL1
+HLT_IsoMu24_eta2p1_TightChargedIsoPFTau35_Trk1_TightID_eta2p1_Reg_CrossL1
+HLT_IsoMu24_eta2p1_TightChargedIsoPFTau35_Trk1_eta2p1_Reg_CrossL1
+HLT_IsoMu27
+HLT_IsoMu27_LooseChargedIsoPFTau20_Trk1_eta2p1_SingleL1
+HLT_IsoMu27_MET90
+HLT_IsoMu27_MediumChargedIsoPFTau20_Trk1_eta2p1_SingleL1
+HLT_IsoMu27_TightChargedIsoPFTau20_Trk1_eta2p1_SingleL1
+```
 
 #### MET filters
 Now you can apply MET filters turning on the following option
@@ -111,7 +158,7 @@ ApplyMetFilters true
 ```
 
 ### Gen_info.in
-New options have been added to apply gen-level cuts to hadronic tau candidates:
+New options have been added to apply gen-level cuts to hadronic tau candidates (GenVisTau collection, described [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau)):
 ```
 DiscrHadTauByPtAndEta true
 HadTauPtCut   18.0  9999.9
@@ -119,7 +166,8 @@ HadTauEtaCut  2.4
 DiscrByTauDecayMode false
 TauDecayModes		0    15          
 ```
-For the decay modes, all numbers between 0 and 15 are considered (this is a pair-valued cut). To know the meaning of each number, check the `GenVisTau_status` branch description [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau). If you want a specific code, just set both values of the pair to the same code (for example, `TauDecayModes		1    1`).
+For the decay modes, all numbers between 0 and 15 are considered (this is a pair-valued cut). See [`GenVisTau_status`](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau) to know the corresponding number codes to select taus according to decay modes at gen-level. If you want a specific code, just set both values of the pair to the same code (for example, `TauDecayModes		1    1`). 
+
 You can also apply mother ID requirements for gen-level electrons and muons. This is also a pair-valued cut.
 ```
 DiscrLightLepByMotherID 0
@@ -156,13 +204,31 @@ In the example above, 16 = Medium and 2 = VVLoose. When you perform studies that
 If you have performed or are performing any studies with versions of the Analyzer prior to this date, this is the convention you were/should be using (min. iso. = looser WPs, max. iso. = tighter WPs). Version of the Analyzer after May 2020, use the convention explained in the diagram above. Please, make sure you are using the correct one. Read the reminder of the information taking that into consideration. 
 
 Also, there is an additional option that allows to flip the isolation requirement (`FlipIsolationRequirement`).
-Let's say you only need to apply a single isolation cut (for example, for tau ID efficiency studies). Then the only cut you should modify is `DiscrByMinIsolation`, since `DiscrByMaxIsolation` will be ignored.
+Let's say you only need to apply **a single isolation cut** (for example, for tau ID efficiency studies). Then the only cut you should **modify is `DiscrByMinIsolation`**, **since `DiscrByMaxIsolation` will be ignored as long as the FlipIsolation is set to false**.
 Now, if you want to do data-driven background estimations (for example, QCD), where you want to calculate tight-to-loose ratio. This requires to flip the tau isolation requirement. Then you need to: 
 1. Set the `FlipIsolation` flag to `true`.
 2. Keep the nominal tau isolation cut in `DiscrByMinIsolation`, like in the case you only care about a single isolation cut. Usually here you will put the tighter requirement. In this example, we want min. iso. to be `Tight`.
 3. Change the `DiscrByMaxIsolation` requirement to the WP that you want to "flip" to. In our example, we want max. iso. to be `Loose`.
 
-What the Analyzer will do when the `FlipIsolation` flag is `true` is to get **all tau candidates that fail the min. iso. requirement and pass the max. iso. requirement**, which is exactly what we need. 
+When the `FlipIsolation` flag is `true`, **all tau candidates that fail the min. iso. requirement and pass the max. iso. requirement** will be kept, which is exactly what we need. 
+
+Just to make sure, some examples:
+
+**Example 1**: Require taus that *pass* tight ID isolation. In DeepTau, tight = 32 (for more information, see [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#Tau)).
+```
+DoDiscrByIsolation true                # The tau ID requirement will be applied.
+DiscrByMinIsolation 32                 # The working point selected is 32, in DeepTau this means Tight.
+FlipIsolationRequirement false         # Since the flag is set to false, taus that *pass* the MinIsolation requirement will be kept.
+DiscrByMaxIsolation 2                  # This option is ignored because FlipIsolationRequirement is set to false.
+```
+
+**Example 2**: Require taus that *fail tight ID isolation and pass loose ID*. In DeepTau, loose = 8 (for more information, see [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#Tau)).
+```
+DoDiscrByIsolation true                # The tau ID requirement will be applied.
+DiscrByMinIsolation 32                 # The working point selected is tight. This is the working point we want our taus to *fail*.
+FlipIsolationRequirement true          # Since the flag is set to true, taus that *fail* the MinIsolation AND *pass* the MaxIsolation will be kept.
+DiscrByMaxIsolation 8                  # In this option, we set the working point that taus will need to *pass*. In our case, this corresponds to the loose WP.
+```
 
 #### Tau identification algorithms
 
@@ -197,7 +263,6 @@ JetBTaggingWP   medium
 JetBTaggingCut  0.6321
 MatchBToGen     0
 UseBtagSF       1
-BtagSFCSVfile   DeepCSV_94XSF_WP_V4_B_F.csv
 RemoveBJetsFromJets 0
 ```
-`JetBTaggingWP` accepts the name of the working point you are using to correctly set up the b-tagging scale factor readers in the analyzer. This option is independent of `JetBTaggingCut`, which you still have to setup manually according to the working point definitions given by the BTag POG. `BtagSFCSVFile` corresponds to the name of the CSV file (also provided by the BTag POG) that contains the formulas for the b-tagging scale factors. This file must live under the `Pileup` directory of the Analyzer.
+`JetBTaggingWP` accepts the name of the working point you are using to correctly set up the b-tagging scale factor readers in the analyzer by retrieving the right file according to the working point in this option and algorithm selected. `JetBTaggingWP` is independent of `JetBTaggingCut`, which you still have to setup manually according to the working point definitions given by the BTag POG.

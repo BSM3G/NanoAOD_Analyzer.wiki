@@ -1,7 +1,33 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
-## (preliminar)
+## Update: May 17, 2020.
 
 ### New features
+* Use of tigger name wildcards is now optional.
+* New function to apply a gen-level dilepton mass filter for Z+jets samples (see validation plots [here](https://indico.cern.ch/event/920002/contributions/3865509/attachments/2039335/3416006/BSM3G_savannazp2_051520.pdf)).
+* HEM veto function for 2018 events is implemented and optional. 
+* New function for |cos[dPhi(lead lep, MET)]| applied to ditau combinations (optional).
 
 ### Fixes
+* Trigger decision vector wasn't filled properly. Fixed by manually setting branch address, storing decision and resetting branch address. Fix already validated with the Z->mumu standard candle [(link)](https://indico.cern.ch/event/920002/contributions/3865509/attachments/2039335/3416006/BSM3G_savannazp2_051520.pdf).
+* Included try-catch statements for the SpecialPUcalculation option, making it safer to use and easier to debug.
+
+***
+
+## Update: April 30, 2020.
+
+### New features
+* Analyzer has as an argument the run year (2016, 2017 or 2018). It is required to properly load some branches that are era-specific.
+* DeepTauID available for tau identification, keeping compatibility with MVA tau ID.
+* Added new Particle class (GenHadronicTaus) that contains information from visible products from hadronically decaying taus to perform MC truth matching.
+* Special option to apply MC-specific pileup weights for 2017 MC (optional, read the instructions in the Configuration files page).
+* B-tagging scale factor reader (BTagCalibration) module is brought back and easy to use to apply different scale factors according to the working point and b-tagging algorithm selected by the user.
+* Added new kinematic variables and distributions implemented by the DY Z' working group.
+* Made JSON file filtering optional (some datasets cannot be filtered).
+* Added MET filters (optional).
+### Fixes
+* Fixed trigger flag wildcards, trigger decision vector is cleaned up at each event to reduce memory usage.
+* Reduced tree size from the metadata -> reduced output file size.
+* Pileup weights properly initialized, calculated and applied to each event.
+* Gen-level cuts (initializeMCselection) are optional.
+* Restructured some of the functions existing in ```Analyzer::preprocess``` to improve code readability.

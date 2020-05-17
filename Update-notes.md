@@ -6,7 +6,7 @@ In this page, you can find information on what has changed in each version of th
 * Use of tigger name wildcards is now optional.
 * New function to apply a gen-level dilepton mass filter for Z+jets samples (see validation plots [here](https://indico.cern.ch/event/920002/contributions/3865509/attachments/2039335/3416006/BSM3G_savannazp2_051520.pdf)).
 * HEM veto function for 2018 events is implemented and optional. 
-* New function for |cos[dPhi(lead lep, MET)]| applied to ditau combinations (optional).
+* Added new kinematic variable and distributions applied to ditau combinations (optional).
 
 ### Fixes
 * Trigger decision vector wasn't filled properly. Fixed by manually setting branch address, storing decision and resetting branch address. Fix already validated with the Z->mumu standard candle [(link)](https://indico.cern.ch/event/920002/contributions/3865509/attachments/2039335/3416006/BSM3G_savannazp2_051520.pdf).

@@ -113,4 +113,4 @@ Into this framework, there is a filter for the data. This is because good run an
 | 2017 | PileUpReweighting2017.root | PileUpReweighting2017Do.root | PileUpReweighting2017Up.root | mc2017\_pileup\_Dec2018reReco.root |
 | 2018 | PileUpReweighting2018.root | PileUpReweighting2018Do.root | PileUpReweighting2018Up.root | mc2018\_pileup\_Dec2018reReco.root |
   
-(*) **About 2017 MC pileup weights**: Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017\_pileup\_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this and it is discussed [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#special-mc-pu-calculation-2017-mc).
+(*) **About 2017 MC pileup weights**: Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017_pileup_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this and it is discussed [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#special-mc-pu-calculation-2017-mc).

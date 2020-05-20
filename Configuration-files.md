@@ -64,7 +64,17 @@ These were implemented to derive specific pileup weights for each 2017 NanoAODv6
 SpecialMCPUCalculation true
 SpecialMCPUHistos new_mc2017_pileupReweighting_NanoAODv6.root
 ```
-The available files follow the name convention `new_mc2017_pileupReweighting_NanoAODv6XX.root`. Two things to take into account:
+The available files follow the name convention `new_mc2017_pileupReweighting_NanoAODv6XX.root`:
+
+| File name | MC samples included (**only 2017**) |
+| ------- | -------------------- | 
+|`new_mc2017_pileupReweighting_NanoAODv6.root`| Most MC samples used in our analyses excluding DY+Jets and W+Jets inclusive samples.   | 
+|`new_mc2017_pileupReweighting_NanoAODv6_wanddylo_incl.root`| DY+Jets and W+Jets inclusive samples at LO (MadgraphMLM).  |  
+| `new_mc2017_pileupReweighting_NanoAODv6_dynlo_incl.root` | DY+Jets inclusive sample at NLO (aMCatNLO). | 
+
+**Note**: when running over the DY+Jets and W+Jets inclusive samples, since you will be applying the HT filter, make sure to change the pileup file name for the special PU weight calculation accordingly.
+
+Two things to take into account:
 * If you want to run using this function interactively, you need to name your output file in a way that the name of the MC sample is included, because the histogram that is read is based on the output file name, for example:
 ```
 ./Analyzer -in root://cmsxrootd.fnal.gov///store/mc/RunIIFall17NanoAODv6/TTToSemiLeptonic_TuneCP5_PSweights_13TeV-powheg-pythia8/NANOAODSIM/PU2017_12Apr2018_Nano25Oct2019_102X_mc2017_realistic_v7-v1/110000/0BD5AC15-90E4-AC47-BFBE-023E726B75CE.root -out TTToSemiLeptonic.root -t

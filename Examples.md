@@ -73,9 +73,9 @@ In order to test the framework, this exercise is written with the standard candl
 
     -   Set `CalculatePUSystematics` to `false`; we won’t be applying those yet.
 
-    -   *For this example exercise, we will run interactively over a single Z->LL MC file corresponding to 2016. Set up the appropriate pileup root files to run with the most recent data and MC, matching what is given in the list here.*
-
-    -   Set the first and second `Trigger1` requirements to `HLT\_IsoMu24`.
+    -   *For this example exercise, we will run interactively over a single Z->LL MC file corresponding to 2016*. Set up the appropriate pileup root files to run with the most recent data and MC, matching what is given on the table [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Installation#pileup-weights).
+  
+    -   Set the first and second `Trigger1` requirements to `HLT_IsoMu24`.
 
         >   Level one (L1) triggers accept a broader range of events than, let’s say, level three triggers (L3 or HLT).
 
@@ -160,3 +160,5 @@ new TBrowser
 Explore the structure of the output file as well as the distributions inside of each folder. Try to make sense of them and make sure to understand the information there. Once you feel comfortable, you are ready to run this exercise on a larger scale, i.e., on the LPC cluster. 
 ### Running on the LPC cluster
 The continuation of this exercise is to run over a full set of MC samples using the Submission framework. The instructions to do so can be found [here](https://github.com/VandyHEP/NanoAOD_Submission/wiki/Installation-and-examples). 
+
+(*) **About 2017 MC pileup weights**: Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017_pileup_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this and it is discussed [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#special-mc-pu-calculation-2017-mc).

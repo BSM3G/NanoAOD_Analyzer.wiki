@@ -57,9 +57,29 @@ The details related to this cut are stored in `Run_info.in`.
 
 ### Run_info.in
 This file includes several options that apply globally to all events. Everything is under the block called `Run`. 
-Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation. In the latest version of the Analyzer we have several new options:
+Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
+
+#### Data filtering
+There is a filter for the data in this framework that reads the information from the golden JSON file for each data-taking period. This is because good run and luminosity sections are not selected already in the nanoAOD datasets. In the latest version of the Analyzer, the year corresponding to the data/MC being analyzed is an input argument that will automatically take care of reading the right golden JSON file (which keeps track of the good parts of the data). In the Analyzer, this is done by the new [Analyzer::checkGoodRunsAndLumis](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/src/Analyzer.cc#L560) function called in Analyzer::preprocess. Please read the notes to follow:
+
+-   In `Analyzer/Pileup`, there is a file called `json2016.txt`. This file has the good run and luminosity section bounds for 2016 data.
+    -   This file is in a format that is usable for the filter. That is, it is a series of numbers separated by commas.
+    -   The first number in the line is the run number.
+    -   The subsequent numbers in each line define the luminosity bounds that are good. That is, consider the following:
+        -   Example: 112500,17,20,41,57: Run 112500 has good luminosity
+            sections from 17 to 20, inclusive, and 41 to 57, inclusive.
+
+#### Pileup weights
+-   The current good Pileup files for the various runs have been added to Analyzer/Pileup. Thanks to Brandon for gathering these:
+
+| Year| Data (nom) |  MC | Data (syst. down) | Data (syst. up) |
+| ----- | ----- | ----- | ----- | ----- | 
+| 2016 | PileUpReweighting2016.root | mc2016_pileup_Dec2018reReco.root | PileUpReweighting2016Do.root | PileUpReweighting2016Up.root | 
+| 2017 | PileUpReweighting2017.root | mc2017_pileup_Dec2018reReco.root | PileUpReweighting2017Do.root | PileUpReweighting2017Up.root | 
+| 2018 | PileUpReweighting2018.root | mc2018_pileup_Dec2018reReco.root | PileUpReweighting2018Do.root | PileUpReweighting2018Up.root | 
+
 #### Special MC PU Calculation (2017 MC) 
-These were implemented to derive specific pileup weights for each 2017 NanoAODv6 MC sample. If you want to use this functionality, you need. to set the first option to true and the second will read the name of the root file (located in the `Pileup` directory) that containes the nTruePU distributions for each MC sample. 
+Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017_pileup_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this issue. The Special MC PU calculation was implemented to derive specific pileup weights for each 2017 NanoAODv6 MC sample. If you want to use this functionality, you need. to set the first option to true and the second will read the name of the root file (located in the `Pileup` directory) that containes the nTruePU distributions for each MC sample. 
 ```
 SpecialMCPUCalculation true
 SpecialMCPUHistos new_mc2017_pileupReweighting_NanoAODv6.root

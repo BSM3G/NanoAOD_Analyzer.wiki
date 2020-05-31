@@ -307,3 +307,9 @@ In order to improve the data to MC agreement, jet energy resolution scale factor
 SmearTheJet 1
 GenMatchingDeltaR 0.4
 ```
+
+#### EE noise jet veto (2017)
+A new option that drops jets in the problematic region in 2017 has been added under each block of the `Jet_info.in` file. When analyzing 2017 data, make sure to set this flag to True for both data and MC:
+```
+Apply2017EEnoiseVeto true
+```

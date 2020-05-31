@@ -3,6 +3,15 @@ In this page, you can find information on what has changed in each version of th
 ## Update: May 17, 2020.
 
 ### New features
+* Integrated a new function to apply jet energy corrections and jet energy resolution effects to AK4 jets (applyJetEnergyCorrections). These corrections are propagated to MET as well.
+* New jet veto for 2017 data and MC corresponding to the MET recipe v2 recommended to mitigate the EE noise issue. This is reflected as a new option in the Jet_info.in configuration file.
+
+### Fixes
+* No fixes this time. 
+
+## Update: May 17, 2020.
+
+### New features
 * Use of tigger name wildcards is now optional.
 * New function to apply a gen-level dilepton mass filter for Z+jets samples (see validation plots [here](https://indico.cern.ch/event/920002/contributions/3865509/attachments/2039335/3416006/BSM3G_savannazp2_051520.pdf)).
 * HEM veto function for 2018 events is implemented and optional. 

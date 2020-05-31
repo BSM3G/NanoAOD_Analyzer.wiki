@@ -1,6 +1,6 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
-## Update: May 17, 2020.
+## Update: May 31, 2020.
 
 ### New features
 * Integrated a new function to apply jet energy corrections and jet energy resolution effects to AK4 jets (applyJetEnergyCorrections). These corrections are propagated to MET as well.

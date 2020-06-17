@@ -1,5 +1,22 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: June 16, 2020.
+### Fixes
+* Removed a line that reloaded the JECs text files after the first initialization and would set them up for 2016.
+* For systematics studies, the particle collections for each systematic shift are now properly updated. 
+* The "orig" folder for systematics studies is now filled as well as the Events and NVertices histograms in each systematics folder.
+
+## Update: June 4, 2020.
+
+### New features
+* Electron MVA ID is fully implmented in the Analyzer (Electron_info.in).  
+* Function to treat muons as neutrinos was reimplemented with proper modifications to some MET functions. Two options were aded: treat all muons as neutrinos and treat only one muon as neutrino.
+* New function for Z-boost weights systematics studies.
+
+### Fixes
+* Fixed a bug related to closing the output ROOT file after analyzing all events.
+* Updated electron isolation branch names to match the latest ones available in NanoAODv6.
+
 ## Update: May 31, 2020.
 
 ### New features

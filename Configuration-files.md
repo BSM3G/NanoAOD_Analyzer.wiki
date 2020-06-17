@@ -78,6 +78,8 @@ There is a filter for the data in this framework that reads the information from
 | 2017 | PileUpReweighting2017.root | mc2017_pileup_Dec2018reReco.root | PileUpReweighting2017Do.root | PileUpReweighting2017Up.root | 
 | 2018 | PileUpReweighting2018.root | mc2018_pileup_Dec2018reReco.root | PileUpReweighting2018Do.root | PileUpReweighting2018Up.root | 
 
+**Note:** After the update on June 16, 2020, the files `PileUpReweighting201X.root` contain the three pileup distributions: nominal (`pileup`), shift up (`pileupUp`) and shift down (`pileupDo`). However, nothing changes in the way we work with this option in the config file. 
+
 #### Special MC PU Calculation (2017 MC) 
 Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017_pileup_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this issue. The Special MC PU calculation was implemented to derive specific pileup weights for each 2017 NanoAODv6 MC sample. If you want to use this functionality, you need. to set the first option to true and the second will read the name of the root file (located in the `Pileup` directory) that containes the nTruePU distributions for each MC sample. 
 ```

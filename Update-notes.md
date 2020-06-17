@@ -1,6 +1,10 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
 ## Update: June 16, 2020.
+
+### New features
+* The ROOT files that contain the pileup distributions for data (PileUpReweighting201X.root) have been updated and they contain the nominal distribution as well as up and down shifts.
+
 ### Fixes
 * Removed a line that reloaded the JECs text files after the first initialization and would set them up for 2016.
 * For systematics studies, the particle collections for each systematic shift are now properly updated. 

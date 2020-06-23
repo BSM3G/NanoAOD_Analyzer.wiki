@@ -1,5 +1,13 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: June 21, 2020.
+
+### New features
+* Added variable (ptak8pt) relevant to the VBF heavy neutrino analysis that combined leading muon and ak8 jet to reconstruct the heavy neutrino mass.
+* Added overlap removal between ak8 jets with B jets in the 'Jet_info.in' file.
+* Changed 'FatJet_info.in' file to fit the recommendation for ak8 jets.
+
+
 ## Update: June 16, 2020.
 
 ### New features

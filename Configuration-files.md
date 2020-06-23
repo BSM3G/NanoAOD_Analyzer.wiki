@@ -299,6 +299,12 @@ RemoveBJetsFromJets 0
 ```
 `JetBTaggingWP` accepts the name of the working point you are using to correctly set up the b-tagging scale factor readers in the analyzer by retrieving the right file according to the working point in this option and algorithm selected. `JetBTaggingWP` is independent of `JetBTaggingCut`, which you still have to setup manually according to the working point definitions given by the BTag POG.
 
+Also a new option to remove overlap between Ak8 jets with B jets were added:
+```
+RemoveOverlapWithJs 1
+JMatchingDeltaR 0.8
+```
+
 #### Jet energy corrections (resolution)
 In order to improve the data to MC agreement, jet energy resolution scale factors can be applied to MC for the nominal 4-momenta of jets (not only when studying systematics). The recommendation for analysis is that we include these effects and propagate them to MET. This is done with the newly integrated `Analyzer::applyJetEnergyCorrections` function. Make sure that in your `Jet_info.in` file, you always have the following option set to true under the `Smear` block (this is only done for now for AK4 jets):
 ```

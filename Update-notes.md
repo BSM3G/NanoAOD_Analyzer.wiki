@@ -1,12 +1,19 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
-## Update: June 21, 2020.
+## Update: June 26, 2020.
 
 ### New features
-* Added variable (ptak8pt) relevant to the VBF heavy neutrino analysis that combined leading muon and ak8 jet to reconstruct the heavy neutrino mass.
+* Added variable (ptak8pt) relevant to the VBF heavy neutrino analysis that combined leading muon and AK8 jet to reconstruct the heavy neutrino mass.
 * Added overlap removal between ak8 jets with B jets in the 'Jet_info.in' file.
-* Changed 'FatJet_info.in' file to fit the recommendation for ak8 jets.
+* Changed 'FatJet_info.in' file to fit the recommendation for AK8 jets.
+* Implemented some missing distributions for dilepton combinations.
 
+### Fixes
+* Fixed and updated systematics calculation in MET.
+* Removed line in applyJetEnergyCorrections that would store twice the 4-momentum of jets that matched a lepton at gen-level.
+* Updated DiParticle_info.in and all dilepton combinations config files with the different flags available for cos(dPhi) cuts.
+* Updated Hist_entries.in to include several distributions related to cos(dPhi) for dilepton combinations.
+* Improved function that calculates the dilepton mass deltaPt, which takes as arguments the rest masses of the leptons according to their flavors (hard-coded before for electron tau combinations, now it's automatically assigned by reading the lepton type).
 
 ## Update: June 16, 2020.
 

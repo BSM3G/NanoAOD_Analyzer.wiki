@@ -21,6 +21,7 @@ This page is a collection of useful links for analysis.
 * [https://twiki.cern.ch/twiki/bin/view/CMS/Tau](https://twiki.cern.ch/twiki/bin/view/CMS/Tau) 
 * [https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2)
 * [https://twiki.cern.ch/twiki/bin/view/CMS/TauTrigger](https://twiki.cern.ch/twiki/bin/view/CMS/TauTrigger)
+* https://github.com/cms-tau-pog/TauIDSFs
 
 ## Jet/MET
 

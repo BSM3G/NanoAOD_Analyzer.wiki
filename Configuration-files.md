@@ -102,7 +102,7 @@ Two things to take into account:
 ./Analyzer -in root://cmsxrootd.fnal.gov///store/mc/RunIIFall17NanoAODv6/TTToSemiLeptonic_TuneCP5_PSweights_13TeV-powheg-pythia8/NANOAODSIM/PU2017_12Apr2018_Nano25Oct2019_102X_mc2017_realistic_v7-v1/110000/0BD5AC15-90E4-AC47-BFBE-023E726B75CE.root -out TTToSemiLeptonic.root -t
 ```
    This will be improved in future versions of the analyzer. However, it is not necessary to worry about this when submitting jobs to the LPC cluster, since output files are by default named based on the input sample name.
-* **Make sure that when you run over data, this option is set to `false`**.
+* ### **Make sure that when you run over data, this option is set to `false`**.
 
 #### Data specific cuts
 When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true

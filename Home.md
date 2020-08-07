@@ -21,6 +21,11 @@ To make sure you are working with the latest version, type the following command
 git checkout master
 git pull 
 ```
+Don't forget to rebuild your analyzer once you have pulled the latest version:
+```
+make clean
+make -j8
+```
 To know what are the latest modifications, check the [Update notes page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Update-notes).
 
 ### Configuration files

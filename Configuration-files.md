@@ -1,6 +1,6 @@
 Here a more detailed description of the configuration files is given. We focus on those options that have been recently implemented or that might be confusing to Analyzer users.
 
-### Output files
+## Output files
 Let's understand first the structure of our output files. After you run the Analyzer, you can explore what is in the output file by running:
 ```
 root -l <outputFilename>.root
@@ -38,9 +38,9 @@ The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reas
 
 ***
 
-## General
+# General
 
-### Cuts.in
+## Cuts.in
 This file gives all of the multiplicity cuts that are made in the code.  The order of the cuts can be changed. The first variable is the name that corresponds to the CUTS enum value that holds the number of "good" particles that correspond to the name.  These are defined in the map called "cut_num" in `src/Analyzer.cc`. The next two numbers are the minimum and maximum number of particles allowed.  -1 corresponds to infinity, i.e.,
 ```
 NParticleA 2 -1
@@ -55,11 +55,11 @@ METCut 1 -1
 ```
 The details related to this cut are stored in `Run_info.in`.
 
-### Run_info.in
+## Run_info.in
 This file includes several options that apply globally to all events. Everything is under the block called `Run`. 
 Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
 
-#### Data filtering
+### Data filtering
 There is a filter for the data in this framework that reads the information from the golden JSON file for each data-taking period. This is because good run and luminosity sections are not selected already in the nanoAOD datasets. In the latest version of the Analyzer, the year corresponding to the data/MC being analyzed is an input argument that will automatically take care of reading the right golden JSON file (which keeps track of the good parts of the data). In the Analyzer, this is done by the new [Analyzer::checkGoodRunsAndLumis](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/src/Analyzer.cc#L560) function called in Analyzer::preprocess. Please read the notes to follow:
 
 -   In `Analyzer/Pileup`, there is a file called `json2016.txt`. This file has the good run and luminosity section bounds for 2016 data.
@@ -69,7 +69,7 @@ There is a filter for the data in this framework that reads the information from
         -   Example: 112500,17,20,41,57: Run 112500 has good luminosity
             sections from 17 to 20, inclusive, and 41 to 57, inclusive.
 
-#### Pileup weights
+### Pileup weights
 -   The current good Pileup files for the various runs have been added to Analyzer/Pileup. Thanks to Brandon for gathering these:
 
 | Year| Data (nom) |  MC | Data (syst. down) | Data (syst. up) |
@@ -80,7 +80,7 @@ There is a filter for the data in this framework that reads the information from
 
 **Note:** After the update on June 16, 2020, the files `PileUpReweighting201X.root` contain the three pileup distributions: nominal (`pileup`), shift up (`pileupUp`) and shift down (`pileupDo`). However, nothing changes in the way we work with this option in the config file. 
 
-#### Special MC PU Calculation (2017 MC) 
+### Special MC PU Calculation (2017 MC) 
 Due to a bug in MC production, some MC samples have pileup distributions that are different to that in `mc2017_pileup_Dec2018reReco.root`. A new functionality has been added to the Analyzer to deal with this issue. The Special MC PU calculation was implemented to derive specific pileup weights for each 2017 NanoAODv6 MC sample. If you want to use this functionality, you need. to set the first option to true and the second will read the name of the root file (located in the `Pileup` directory) that containes the nTruePU distributions for each MC sample. 
 ```
 SpecialMCPUCalculation true
@@ -104,17 +104,26 @@ Two things to take into account:
    This will be improved in future versions of the analyzer. However, it is not necessary to worry about this when submitting jobs to the LPC cluster, since output files are by default named based on the input sample name.
 * ### **Make sure that when you run over data, this option is set to `false`**.
 
-#### Data specific cuts
+### Tau ID scale factors (new)
+Tau ID and anti-light lepton discriminator scale factors were recently implemented in the framework, based on the official tool released by the Tau POG ([*](https://github.com/cms-tau-pog/TauIDSFs)). To activate/deactivate these, we have these options:
+```
+ApplyTauIDSF true              # Tau ID scale factors that are pT-dependent (default).
+TauIdSFsByDM false             # Tau ID scale factors that are decay mode (DM) - dependent. 
+TauSFforEmbeddedSamples false
+
+ApplyTauAntiEleSF true
+ApplyTauAntiMuSF true
+```
+More details about the available SFs, please refer to the documentation [here](https://github.com/cms-tau-pog/TauIDSFs/blob/master/README.md). To know more about the current recommendations for Run II analyses check [https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2)
+
+### Data specific cuts
 When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true
 ```
 FilterDataByGoldenJSON true
 ```
 Some special cases may not need filtering, so you can turn this filter off.
-In 2018, data-taking was affected by the HEM 15/16 failure ([*](https://indico.cern.ch/category/10470/)). Therefore, a new function was added to veto events that contain jets in the HEM regions affected both in data and MC. To (de)activate it, you need to turn the following flag to (false) true:
-```
-ApplyHEMVeto2018 true
-``` 
-#### MC gen-level cuts
+
+### MC gen-level cuts
 If you want to apply a cut on HT, for example, for the inclusive DY+Jets and W+Jets samples to obtain the low HT bin, the relevant block is:
 ```
 DiscrByGenHT false
@@ -133,7 +142,7 @@ In an old implementation of the code, some cuts to the gen-level dilepton mass c
 InitializeMCSelection false
 ```
 since a new functionality has been added to perform the same task, *we recommend to have this flag always set to false*.
-#### Triggers
+### Triggers
 The options you need to apply trigger requirements for that are the following:
 ```
 Trigger1FirstRequirement HLT_IsoMu24
@@ -183,11 +192,19 @@ HLT_IsoMu27_MediumChargedIsoPFTau20_Trk1_eta2p1_SingleL1
 HLT_IsoMu27_TightChargedIsoPFTau20_Trk1_eta2p1_SingleL1
 ```
 
-#### MET filters
+### MET filters
 Now you can apply MET filters turning on the following option
 ```
 ApplyMetFilters true
 ```
+
+### HEM veto in 2018
+In 2018, data-taking was affected by the HEM 15/16 failure ([*](https://indico.cern.ch/category/10470/)). Therefore, **a new function was added to veto events that contain jets in the HEM regions affected both in data and MC**. 
+
+To (de)activate it, you need to turn the following flag to (false) true:
+```
+ApplyHEMVeto2018 true
+``` 
 
 ### Gen_info.in
 New options have been added to apply gen-level cuts to hadronic tau candidates (GenVisTau collection, described [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau)):
@@ -207,12 +224,12 @@ LightLepMotherIDs 23. 24.
 ```
 ***
 
-## Particle definition
+# Particle definition
 The usage of these configuration files remains the same for Electrons, Muons and FatJets. Below the changes to the `Tau_info.in` and `Jet_info.in` files.
 
-### Tau_info.in
+## Tau_info.in
 
-#### Isolation
+### Isolation
 In the `Electron_info.in` and `Muon_info.in`, the isolation requirement is applied using the option
 ```
 DoDiscrByIsolation 1
@@ -262,7 +279,7 @@ FlipIsolationRequirement true          # Since the flag is set to true, taus tha
 DiscrByMaxIsolation 8                  # In this option, we set the working point that taus will need to *pass*. In our case, this corresponds to the loose WP.
 ```
 
-#### Tau identification algorithms
+### Tau identification algorithms
 
 The current recommended identification algorithm is `DeepTauIDv2p1`. Up to April 2020, only the MVA-based ID was implemented in the framework. For versions on or after May 2020, the DeepTauID is available. For this, a new block was created in the `Tau_info.in` file:
 ```
@@ -273,9 +290,18 @@ The current recommended identification algorithm is `DeepTauIDv2p1`. Up to April
 TauIDAlgorithm Tau_idDeepTau2017v2p1
 ```
 The available options are: `Tau_idDeepTau2017v2p1` to use DeepTau or `Tau_idMVAoldDM2017v2` to use the latest MVA-based ID. If you don't have this block in your config file, the MVA-based ID will be set up by default.
-The idea of creating a new block is to include more options for future versions of the Analyzer.
 
-### Jet_info.in
+### Tau energy scale smearing (new)
+You can apply tau energy scale corrections to hadronic taus with the following option:
+```
+SmearTheParticle 1
+```
+The current recommendation from the Tau POG is to include these corrections for analysis. Have a look at the Tau POG recommendations [here]( https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2). It is also possible to apply a e->tau fake energy scale correction to the tau 4-momentum (only available for DeepTau). This can be done by setting the following flag to `1`:
+```
+ApplyETauFakeRateESSF 1
+```
+
+## Jet_info.in
 Between 2016 and 2017-2018 the jet ID requirements changed. In 2016, the recommendation is to use Loose jet ID whereas for 2017 and 2018 the Tight jet ID is recommended. Therefore, a new option that allows to select Tight ID was added under all blocks in `Jet_info.in`:
 ```
 ApplyLooseID 1
@@ -305,7 +331,7 @@ RemoveOverlapWithJs 1
 JMatchingDeltaR 0.8
 ```
 
-#### Jet energy corrections (resolution)
+### Jet energy corrections (JEC/JER)
 In order to improve the data to MC agreement, jet energy resolution scale factors can be applied to MC for the nominal 4-momenta of jets (not only when studying systematics). The recommendation for analysis is that we include these effects and propagate them to MET. This is done with the newly integrated `Analyzer::applyJetEnergyCorrections` function. Make sure that in your `Jet_info.in` file, you always have the following option set to true under the `Smear` block (this is only done for now for AK4 jets):
 ```
 ########################################
@@ -316,8 +342,8 @@ SmearTheJet 1
 GenMatchingDeltaR 0.4
 ```
 
-#### EE noise jet veto (2017)
-A new option that drops jets in the problematic region in 2017 has been added under each block of the `Jet_info.in` file. When analyzing 2017 data, make sure to set this flag to True for both data and MC:
+### EE noise jet veto (2017)
+A new option that drops jets in the problematic region in 2017 has been added under each block of the `Jet_info.in` file. When analyzing 2017 data, **make sure to set this flag to True for both data and MC**:
 ```
 Apply2017EEnoiseVeto true
 ```

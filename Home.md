@@ -11,9 +11,7 @@ Some notes that can help you with troubleshooting from previous versions of the 
 
 At the moment we run our framework at the Fermilab LPC cluster. Instructions on how to get and set up your computing accounts and run the Analyzer framework on LPC can be found at the [NanoAOD Submission wiki page](https://github.com/VandyHEP/NanoAOD_Submission_052019/wiki).
 
-## Advanced topics
-
-### NanoAOD Analyzer versions
+## NanoAOD Analyzer versions
 **Latest NanoAOD Analyzer version (master) updated on: August 7, 2020.**
 
 To make sure you are working with the latest version, type the following commands in your `NanoAOD_Analyzer` directory:
@@ -28,10 +26,10 @@ make -j8
 ```
 To know what are the latest modifications, check the [Update notes page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Update-notes).
 
-### Configuration files
+## Configuration files
 A detailed description of the options in each configuration file can be found in the [Configuration files page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files).
 
-### Special Analyzer
+## Special Analyzer
 There is an option to run a Special Analyzer, which uses most of the functionalities of the main framework but that can be modified by the user to create simpler analysis or add new functionalities that do not exist currently in the main framework. If you are interested in using this option, please check the [Special Analyzer page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Special-Analyzer).
 
 ## Useful links

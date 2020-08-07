@@ -1,5 +1,14 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: August 7, 2020.
+
+### New features
+* Implemented tau ID as well as anti-lepton discriminator scale factors for MVA and Deep Tau IDs, based on the [official tool](https://github.com/cms-tau-pog/TauIDSFs) from the CMS Tau POG. The SFs are activated in the `Run_info.in` config file.
+* Tau energy scale corrections were reimplemented. These can be activated in the `Tau_info.in` config file. 
+
+### Fixes
+* No fixes this time.
+
 ## Update: June 26, 2020.
 
 ### New features

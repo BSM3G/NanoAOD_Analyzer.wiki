@@ -2,7 +2,7 @@
 
 In this wiki page you will find all the information needed to install, setup and use the nanoAOD Analyzer framework for your analysis. Also, modifications, new features and instructions on how to use them can be found here. 
 
-If you have suggestions or need more information, please contact Brandon Soubasis (brandon.j.soubasis@vanderbilt.edu), Brenda Fabela (brenda.fabela.enriquez@vanderbilt.edu) and Klaas Padeken (padeken@cern.ch).
+If you have suggestions or need more information, please contact Brenda Fabela (brenda.fabela.enriquez@vanderbilt.edu).
 
 ## Installation
 Instructions to set up the Analyzer framework that runs over NanoAOD samples in your CMSSW working area can be found in the [Installation page](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Installation).

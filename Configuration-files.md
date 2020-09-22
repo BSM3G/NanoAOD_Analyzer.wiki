@@ -224,7 +224,7 @@ LightLepMotherIDs 23. 24.
 ```
 
 ### L1 Pre-firing Weights
-In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring)
+In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring).
 
 To (de)activate these weights, you need to turn the following flag to (false) true:
 ```

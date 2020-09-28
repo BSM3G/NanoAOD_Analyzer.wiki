@@ -116,6 +116,15 @@ ApplyTauAntiMuSF true
 ```
 More details about the available SFs, please refer to the documentation [here](https://github.com/cms-tau-pog/TauIDSFs/blob/master/README.md). To know more about the current recommendations for Run II analyses check [https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2)
 
+### Z Boost Scale Factors (new)
+A number of different Z Boost scale factor options have been derived to correct for mismodeling in MC when running over Z+Jets and W+Jets control regions. These options, which are topology dependent, include:
+```
+ApplyISRZBoostSF false
+ApplySUSYZBoostSF false
+ApplyVBFSusyZBoostSF false
+```
+**ApplyISRZBoostSF** corrects for ISR type topologies (as derived from SUS-19-002), **ApplySUSYZBoostSF** are the official weights derived by the SUSY PAG, and ** ApplyVBFSusyZBoostSF** are weights derived by the VBF SUSY team for Run II to correct VBF topologies. only 1 Z boost scale factor should be applied at a time, and only to MC. These weights apply to 2016, 2017, & 2018. More info can be found [here (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf).
+
 ### Data specific cuts
 When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true
 ```

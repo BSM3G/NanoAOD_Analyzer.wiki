@@ -123,7 +123,7 @@ ApplyISRZBoostSF false
 ApplySUSYZBoostSF false
 ApplyVBFSusyZBoostSF false
 ```
-**ApplyISRZBoostSF** corrects for ISR type topologies (as derived from SUS-19-002), **ApplySUSYZBoostSF** are the official weights derived by the SUSY PAG, and ** ApplyVBFSusyZBoostSF** are weights derived by the VBF SUSY team for Run II to correct VBF topologies. only 1 Z boost scale factor should be applied at a time, and only to MC. These weights apply to 2016, 2017, & 2018. More info can be found [here (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf).
+**ApplyISRZBoostSF** corrects for ISR type topologies (as derived from SUS-19-002), **ApplySUSYZBoostSF** are the official weights derived by the SUSY PAG, and **ApplyVBFSusyZBoostSF** are weights derived by the VBF SUSY team for Run II to correct VBF topologies. only 1 Z boost scale factor should be applied at a time, and only to MC. These weights apply to 2016, 2017, & 2018. More info can be found [here (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf).
 
 ### Data specific cuts
 When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true

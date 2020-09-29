@@ -107,6 +107,18 @@ Two things to take into account:
    This will be improved in future versions of the analyzer. However, it is not necessary to worry about this when submitting jobs to the LPC cluster, since output files are by default named based on the input sample name.
 * ### **Make sure that when you run over data, this option is set to `false`**.
 
+### L1 Pre-firing Weights (new)
+In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring).
+
+To (de)activate these weights, you need to turn the following flag to (false) true:
+```
+ApplyL1PrefiringWeight true
+UseJetEMPt false
+```
+These weights use by default AK4 jet pT and eta information. However, if you want to apply these weights with the electromagnetic jet pT ( defined as pT * (charged EM energy fraction + neutral EM energy fraction) ), then you need to set the flag `UseJetEMPt` to `true`.
+
+These weights have been validated in a W+jets and Z+jets regions, showing their effect on two different sets of selections: those for central objects and those proper of VBF topologies. Preliminary results are shown [here](https://indico.cern.ch/event/959488/contributions/4032812/attachments/2109470/3548167/BSM3G_9_25_20.pdf). (Last update: Sep 25, 2020).
+
 ### Tau ID scale factors (new)
 Tau ID and anti-light lepton discriminator scale factors were recently implemented in the framework, based on the official tool released by the Tau POG ([*](https://github.com/cms-tau-pog/TauIDSFs)). To activate/deactivate these, we have these options:
 ```
@@ -240,14 +252,6 @@ You can also apply mother ID requirements for gen-level electrons and muons. Thi
 ```
 DiscrLightLepByMotherID 0
 LightLepMotherIDs 23. 24.
-```
-
-### L1 Pre-firing Weights
-In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring).
-
-To (de)activate these weights, you need to turn the following flag to (false) true:
-```
-ApplyL1PrefiringWeight true
 ```
 ***
 

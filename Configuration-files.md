@@ -97,6 +97,9 @@ The available files follow the name convention `new_mc2017_pileupReweighting_Nan
 **Note**: when running over the DY+Jets and W+Jets inclusive samples, since you will be applying the HT filter, make sure to change the pileup file name for the special PU weight calculation accordingly.
 
 Two things to take into account:
+
+* ***The list of samples included in the ROOT files for the special PU calculation can be found [here](https://github.com/bfabelae/VBFSUSY_MCandDataSamples/blob/master/Submission/2017Data_and_MC_Samples_NanoAODv6.txt)***. If you are using samples that are not included, then you need to  set the `SpecialMCPUCalculation` flag to  `false` and use the normal PU weight calculation for your specific samples.
+
 * If you want to run using this function interactively, you need to name your output file in a way that the name of the MC sample is included, because the histogram that is read is based on the output file name, for example:
 ```
 ./Analyzer -in root://cmsxrootd.fnal.gov///store/mc/RunIIFall17NanoAODv6/TTToSemiLeptonic_TuneCP5_PSweights_13TeV-powheg-pythia8/NANOAODSIM/PU2017_12Apr2018_Nano25Oct2019_102X_mc2017_realistic_v7-v1/110000/0BD5AC15-90E4-AC47-BFBE-023E726B75CE.root -out TTToSemiLeptonic.root -t

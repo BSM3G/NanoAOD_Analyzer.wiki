@@ -1,5 +1,17 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: September 28, 2020.
+
+### New features
+* Implemented L1 prefiring weights for 2016 and 2017. The SFs are activated in the `Run_info.in` config file.
+* Two new sets of Z-boost weight corrections are available with new corresponding flags for each of them (`Run_info.in`). 
+* New kinematic distributions available (dilepton pt, deltaEta of the dijet pair with the largest dijet mass, prefiring weights).
+
+### Fixes
+* Fixed application of kinematic requirements on the first and second leading jets.
+* Definition of tau ID SF modules done only if the corresponding flag in `Run_info.in` is activated.
+* b-tagging SFs are now applied only to b-jets that have a matching b-jet at gen-level.
+
 ## Update: August 7, 2020.
 
 ### New features

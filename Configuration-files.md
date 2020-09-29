@@ -129,7 +129,7 @@ ApplyVBFSusyZBoostSF false
 
 *   **ApplyISRZBoostSF** corrects for ISR type topologies (as derived from SUS-19-002), 
 *   **ApplySUSYZBoostSF** are the official weights derived by the SUSY PAG (SUS-17-002): these weights are Z-mass and Z-pT dependent, where the mass and pT are taken from the gen-level information, 
-*   **ApplyVBFSusyZBoostSF** are weights derived by the [VBF SUSY team (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf) for Run II to correct VBF topologies: these weights were derived for on-mass shell Z bosons (_reconstructed_ dilepton mass between 60 and 120 GeV) and Z-pT dependent, where the Z-pT corresponds to the _reconstructed_ dilepton (dimuoon) pT.
+*   **ApplyVBFSusyZBoostSF** are weights derived by the [VBF SUSY team (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf) for Run II to correct VBF topologies: these weights were derived for on-mass shell Z bosons (_reconstructed_ dilepton mass between 60 and 120 GeV) and Z-pT dependent, where the Z-pT corresponds to the _reconstructed_ dilepton (dimuon) pT.
 
 Only one set of Z-boost scale factors should be applied at a time, and only to MC. These weights apply to 2016, 2017, & 2018.
 

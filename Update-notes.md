@@ -5,6 +5,7 @@ In this page, you can find information on what has changed in each version of th
 ### New features
 * Reactivated the second trigger requirement, in order to require two different triggers in a AND fashion (previously we had all different trigger requirements as OR). This functionality is useful for trigger efficiency studies.
 * Additional plots for min deltaPhi between any jet and MET. Option to get these after applying dilepton requirements, and for each specific charge combination (OS, LS). 
+* Pile-up jet ID now available. Documentation and the implementation of corresponding weights are in progress. If you need help with this, please let us know. 
 
 ### Fixes
 * Updated implementation of L1 ECAL pre-firing weights for 2016 and 2017, retrieving them from dedicated branches in the nanoAOD samples. These corrections are activated as originally implemented (no changes from the user point of view). For more information about these changes, check the presentation by B. Fabela at the BSM3G meeting on  [Jan 29, 2021](https://indico.cern.ch/event/1002782/contributions/4210631/attachments/2180942/3684006/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_Jan29_2020.pdf). 

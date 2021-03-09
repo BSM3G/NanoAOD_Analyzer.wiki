@@ -1,15 +1,28 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: March 9, 2021.
+
+### New features
+* **MET xy-shift corrections**: these corrections take care of the phi-asymmetry observed both for data and simulation. Corrections are available for all three years in Run II and more details about how to activate them are given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#met-xy-shift-corrections-last-update-march-9-2021).
+* **Additional strategy to smear jet energy resolution**: a different approach proposed by the VBF SUSY team has been implemented as an alternative to the official recipe for jet energy smearing in CMS. More information is given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#jet-energy-corrections-last-update-march-9-2021) and the references therein.
+* **Optional pileup correction based on the number of primary vertices**: A new set of event weights was derived from a standard candle Z(->mumu)+jets control region, correcting the shape of the number of primary vertices distribution in simulation to match the observed one in data. These weights work as an additional pileup correction and had an impact on improving the data/MC agreement in the MET distribution in this particular region. **At the moment these weights are available only for 2016 (update: March 9, 2021)**. The weight derivation for 2017 and 2018 is in progress. Information on how to include these corrections is given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#additional-pileup-corrections-based-on-npv-last-update-march-9-2021). 
+
+
+### Fixes
+* Revised propagation of JECs to raw MET to obtain type-I MET, removing muons from jets before correcting jet energy scale. 
+* Revised propagation of JERCs to type-I MET, removing muons from jets before correcting jet energy resolution.
+
+
 ## Update: February 1, 2021.
 
 ### New features
 * Reactivated the second trigger requirement, in order to require two different triggers in a AND fashion (previously we had all different trigger requirements as OR). This functionality is useful for trigger efficiency studies.
 * Additional plots for min deltaPhi between any jet and MET. Option to get these after applying dilepton requirements, and for each specific charge combination (OS, LS). 
-* Pile-up jet ID now available. Documentation and the implementation of corresponding weights are in progress. If you need help with this, please let us know.
+* **Pile-up jet ID now available.** Documentation and the implementation of corresponding weights can be found [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#jet-identification-last-update-february-1-2021).
 * New configuration file called `SignalMC_info.in`. It is needed for running but not fully functional at the moment. Progress will be posted and updated accordingly. 
 
 ### Fixes
-* Updated implementation of L1 ECAL pre-firing weights for 2016 and 2017, retrieving them from dedicated branches in the nanoAOD samples. These corrections are activated as originally implemented (no changes from the user point of view). For more information about these changes, check the presentation by B. Fabela at the BSM3G meeting on  [Jan 29, 2021](https://indico.cern.ch/event/1002782/contributions/4210631/attachments/2180942/3684006/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_Jan29_2020.pdf). 
+* **L1 ECAL pre-firing weights (2016, 2017)**: Updated implementation of these weights, retrieving them from dedicated branches in the nanoAOD samples. These corrections are activated as originally implemented (no changes from the user point of view). For more information about these changes, check the presentation by B. Fabela at the BSM3G meeting on  [Jan 29, 2021](https://indico.cern.ch/event/1002782/contributions/4210631/attachments/2180942/3684006/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_Jan29_2020.pdf). 
 * `MatchBToGen` flag can be used again for b-jet gen-level matching, useful for b-tagging efficiency studies.
 * Changed name of flag `DiscrByDPhi1` and `Dphi1CutMet` for `DiscrByDPhiMet` and `DPhiMetCut`, respectively in `Jet_info.in`. This flag can be used in any of the jet categories present in this config file. 
 * Added new flag to reject dijet pairs where both jets lie on the forward region of the detector, with possibility of selecting the eta range denominated as forward.

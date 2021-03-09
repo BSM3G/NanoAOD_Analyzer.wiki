@@ -59,6 +59,39 @@ The details related to this cut are stored in `Run_info.in`.
 This file includes several options that apply globally to all events. Everything is under the block called `Run`. 
 Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
 
+
+### MET xy-shift corrections (Last update: March 9, 2021)
+In Run II, a modulation of the MET in phi has been observed for data and MC. Therefore, additional corrections to handle this asymmetry have been derived per year for data and simulation. These corrections are applied to the type-I corrected MET. More details about the asymmetry, corrections and implementations can be found in this [presentation (slides 31-36)](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). These corrections are available for each year and can be applied by using the following flag:
+```
+ApplyMETxyShiftCorrections true
+```
+It is recommended to include these corrections in your studies, specially if any of your key kinematic variables for your signal or control region studies rely on the phi coordinate of MET. The validation for 2016 has been performed already and found in the presentation linked above.
+
+### L1 Pre-firing Weights (Last update: February 1, 2021)
+In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring). 
+
+To (de)activate these weights, you need to turn the following flag to (false) true:
+```
+ApplyL1PrefiringWeight true
+```
+These weights have been validated in a W+jets and Z+jets regions, showing their effect on two different sets of selections: those for central objects and those proper of VBF topologies. The latest updates to this functionality and validations are described in the following links for years [2016](https://indico.cern.ch/event/1005038/contributions/4220223/attachments/2184884/3691471/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_Feb5_2021.pdf) and [2017](https://indico.cern.ch/event/1002782/contributions/4210631/attachments/2180942/3684006/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_Jan29_2020.pdf).
+
+### Z Boost Scale Factors (Last update: September 28, 2020)
+A number of different Z Boost scale factor options have been derived to correct for mismodeling in MC when running over Z+Jets and W+Jets control regions. These weights, which are topology dependent, include:
+```
+ApplyISRZBoostSF false
+ApplySUSYZBoostSF false
+ApplyVBFSusyZBoostSF false
+```
+
+*   **ApplyISRZBoostSF** corrects for ISR type topologies (as derived from SUS-19-002), 
+*   **ApplySUSYZBoostSF** are the official weights derived by the SUSY PAG (SUS-17-002): these weights are Z-mass and Z-pT dependent, where the mass and pT are taken from the gen-level information, 
+*   **ApplyVBFSusyZBoostSF** are weights derived by the [VBF SUSY team (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf) for Run II to correct VBF topologies: these weights were derived for on-mass shell Z bosons (_reconstructed_ dilepton mass between 60 and 120 GeV) and Z-pT dependent, where the Z-pT corresponds to the _reconstructed_ dilepton (dimuon) pT.
+
+Only one set of Z-boost scale factors should be applied at a time, and only to MC. These weights apply to 2016, 2017, & 2018.
+
+Note (Sep 28, 2020): The `VBFSusyZBoostSFs` are currently being applied to W/Z bosons with any gen-level mass (no requirements) and taking the gen-level pT. This method is not at all completely correct, since there can be differences between the gen- and reco-level Z-pT. The VBF SUSY team is currently working on improve this implementation. Use this set of weights keeping the above in mind. 
+
 ### Data filtering
 There is a filter for the data in this framework that reads the information from the golden JSON file for each data-taking period. This is because good run and luminosity sections are not selected already in the nanoAOD datasets. In the latest version of the Analyzer, the year corresponding to the data/MC being analyzed is an input argument that will automatically take care of reading the right golden JSON file (which keeps track of the good parts of the data). In the Analyzer, this is done by the new [Analyzer::checkGoodRunsAndLumis](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/src/Analyzer.cc#L560) function called in Analyzer::preprocess. Please read the notes to follow:
 
@@ -68,6 +101,13 @@ There is a filter for the data in this framework that reads the information from
     -   The subsequent numbers in each line define the luminosity bounds that are good. That is, consider the following:
         -   Example: 112500,17,20,41,57: Run 112500 has good luminosity
             sections from 17 to 20, inclusive, and 41 to 57, inclusive.
+
+### Data specific cuts
+When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true
+```
+FilterDataByGoldenJSON true
+```
+Some special cases may not need filtering, so you can turn this filter off.
 
 ### Pileup weights
 -   The current good Pileup files for the various runs have been added to Analyzer/Pileup. Thanks to Brandon for gathering these:
@@ -107,19 +147,7 @@ Two things to take into account:
    This will be improved in future versions of the analyzer. However, it is not necessary to worry about this when submitting jobs to the LPC cluster, since output files are by default named based on the input sample name.
 * ### **Make sure that when you run over data, this option is set to `false`**.
 
-### L1 Pre-firing Weights (new)
-In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring).
-
-To (de)activate these weights, you need to turn the following flag to (false) true:
-```
-ApplyL1PrefiringWeight true
-UseJetEMPt false
-```
-These weights use by default AK4 jet pT and eta information. However, if you want to apply these weights with the electromagnetic jet pT ( defined as pT * (charged EM energy fraction + neutral EM energy fraction) ), then you need to set the flag `UseJetEMPt` to `true`.
-
-These weights have been validated in a W+jets and Z+jets regions, showing their effect on two different sets of selections: those for central objects and those proper of VBF topologies. Preliminary results are shown [here](https://indico.cern.ch/event/959488/contributions/4032812/attachments/2109470/3548167/BSM3G_9_25_20.pdf). (Last update: Sep 25, 2020).
-
-### Tau ID scale factors (new)
+### Tau ID scale factors
 Tau ID and anti-light lepton discriminator scale factors were recently implemented in the framework, based on the official tool released by the Tau POG ([*](https://github.com/cms-tau-pog/TauIDSFs)). To activate/deactivate these, we have these options:
 ```
 ApplyTauIDSF true              # Tau ID scale factors that are pT-dependent (default).
@@ -130,29 +158,6 @@ ApplyTauAntiEleSF true
 ApplyTauAntiMuSF true
 ```
 More details about the available SFs, please refer to the documentation [here](https://github.com/cms-tau-pog/TauIDSFs/blob/master/README.md). To know more about the current recommendations for Run II analyses check [https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2](https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2)
-
-### Z Boost Scale Factors (new)
-A number of different Z Boost scale factor options have been derived to correct for mismodeling in MC when running over Z+Jets and W+Jets control regions. These weights, which are topology dependent, include:
-```
-ApplyISRZBoostSF false
-ApplySUSYZBoostSF false
-ApplyVBFSusyZBoostSF false
-```
-
-*   **ApplyISRZBoostSF** corrects for ISR type topologies (as derived from SUS-19-002), 
-*   **ApplySUSYZBoostSF** are the official weights derived by the SUSY PAG (SUS-17-002): these weights are Z-mass and Z-pT dependent, where the mass and pT are taken from the gen-level information, 
-*   **ApplyVBFSusyZBoostSF** are weights derived by the [VBF SUSY team (slide 3)](https://indico.cern.ch/event/953727/contributions/4007654/subcontributions/314584/attachments/2099282/3529067/VBF_0-lepton_KyungminPark_September9.pdf) for Run II to correct VBF topologies: these weights were derived for on-mass shell Z bosons (_reconstructed_ dilepton mass between 60 and 120 GeV) and Z-pT dependent, where the Z-pT corresponds to the _reconstructed_ dilepton (dimuon) pT.
-
-Only one set of Z-boost scale factors should be applied at a time, and only to MC. These weights apply to 2016, 2017, & 2018.
-
-Note (Sep 28, 2020): The `VBFSusyZBoostSFs` are currently being applied to W/Z bosons with any gen-level mass (no requirements) and taking the gen-level pT. This method is not at all completely correct, since there can be differences between the gen- and reco-level Z-pT. The VBF SUSY team is currently working on improve this implementation. Use this set of weights keeping the above in mind. 
-
-### Data specific cuts
-When you are running over data samples, you most likely need to filter them by good run and lumi sections (like SingleMuon), then set the following option to true
-```
-FilterDataByGoldenJSON true
-```
-Some special cases may not need filtering, so you can turn this filter off.
 
 ### MC gen-level cuts
 If you want to apply a cut on HT, for example, for the inclusive DY+Jets and W+Jets samples to obtain the low HT bin, the relevant block is:
@@ -333,12 +338,49 @@ ApplyETauFakeRateESSF 1
 ```
 
 ## Jet_info.in
+
+### Jet energy corrections (Last update: March 9, 2021)
+
+In order to improve the data to MC agreement, jet energy resolution scale factors can be applied to MC for the nominal 4-momenta of jets (not only when studying systematics). The recommendation for analysis is that we include these effects and propagate them to MET. This is done with the newly integrated `Analyzer::applyJetEnergyCorrections` function. Make sure that in your `Jet_info.in` file, you would have to set the option `SmearTheJet` to true, under the `Smear` block (at the moment, this is only done for AK4 jets):
+The recommended value for dR between the reconstructed jet and gen-level jet is R_{cone AK4-jet} / 2 = 0.4 / 2 = 0.2. Therefore, the parameter `GenMatchingDeltaR` should be set to 0.2. 
+
+In the latest version of the Analyzer (**March 9, 2021**), some flags were removed, leaving the `Smear` block as follows:
+
+```
+########################################
+	        Smear
+#######################################
+
+SmearTheJet 1
+GenMatchingDeltaR 0.2
+ResolutionMatching 1
+MuonMatchingDeltaR  0.4
+ModifiedPUsmearing 0
+```
+Here is a description of the last three flags:
+   * `ResolutionMatching`: this option adds an additional condition based on the absolute difference between the pTs of the reconstructed level jet and that that is matched at generator level. This is the official method to do gen-level matching for jet energy smearing at CMS.
+   * `MuonMatchingDeltaR`: in order to know if the energy of a jet will be smeared or not, one needs to check if the jet overlaps with a genuine muon. The parameter given to this flag will establish the minimum separation in R between the jet and any close muons. We're setting it to be R_(cone, AK4 jet). 
+   * `ModifiedPUsmearing`: The VBF SUSY team proposed a slightly modified approach to smear the jet energies, by considering an extra requirement on jets to be smeared. Specifically, each jet that is not matched to a gen-level jet, must pass the tight pileup jet ID in order to be smeared; otherwise this jet's energy won't be smeared. More details about the implementation and results can be found in the presentation [here](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). **If you would like to stick to the official recipe to smear jet energies, please set this option to 0. Otherwise, you can test this by setting the option to 1.**
+
+### Jet identification (Last update: February 1, 2021)
 Between 2016 and 2017-2018 the jet ID requirements changed. In 2016, the recommendation is to use Loose jet ID whereas for 2017 and 2018 the Tight jet ID is recommended. Therefore, a new option that allows to select Tight ID was added under all blocks in `Jet_info.in`:
 ```
 ApplyLooseID 1
 ApplyTightID 0
 ```
 Only one of these can be set to 1 (true).
+
+In addition, we have recently incorporated the option to apply pileup jet ID to jets with pT ≤ 50 GeV. The appropriate flags are described below:
+
+```
+ApplyPileupJetID 1
+PUJetIDCut 0
+FailPUJetID 0
+```
+
+Pileup jet ID can be used in combination with the usual PF jet ID described above. The code will automatically check for the jet pT to discriminate which jets will have PF ID applied and which ones not. There are three different working points of PU jet ID: tight (`PUJetIDCut 0`), medium (`PUJetIDCut 1`) and loose (`PUJetIDCut 2`). _Jets passing **tight** PU jet ID are more likely to NOT be pileup jets._ The looser the cut on ID (medium and loose), the more likely the jet is going to be a PU jet. _If a jet fails PU jet ID (`FailPUJetID 1`), then this jet is much more like a pileup jet._
+
+### b-tagged jets
 
 Most part of the changes are related to b-jets. Since new algorithms besides CSVv2 are now available, the user can choose in this configuration file the desired one for their studies. The relevant options are:
 ```
@@ -354,23 +396,12 @@ MatchBToGen     0
 UseBtagSF       1
 RemoveBJetsFromJets 0
 ```
-`JetBTaggingWP` accepts the name of the working point you are using to correctly set up the b-tagging scale factor readers in the analyzer by retrieving the right file according to the working point in this option and algorithm selected. `JetBTaggingWP` is independent of `JetBTaggingCut`, which you still have to setup manually according to the working point definitions given by the BTag POG.
+`JetBTaggingWP` accepts the name of the working point you are using to correctly set up the b-tagging scale factor readers in the analyzer by retrieving the right file according to the working point in this option and algorithm selected. `JetBTaggingWP` is independent of `JetBTaggingCut`, which you still have to setup manually according to the working point definitions given by the BTag POG. Information about the different cuts, working points and algorithms available for Run II can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/BtagRecommendation). 
 
-Also a new option to remove overlap between Ak8 jets with B jets were added:
+Also a new option to remove overlap between AK8 jets with b-jets were added:
 ```
 RemoveOverlapWithJs 1
 JMatchingDeltaR 0.8
-```
-
-### Jet energy corrections (JEC/JER)
-In order to improve the data to MC agreement, jet energy resolution scale factors can be applied to MC for the nominal 4-momenta of jets (not only when studying systematics). The recommendation for analysis is that we include these effects and propagate them to MET. This is done with the newly integrated `Analyzer::applyJetEnergyCorrections` function. Make sure that in your `Jet_info.in` file, you always have the following option set to true under the `Smear` block (this is only done for now for AK4 jets):
-```
-########################################
-	        Smear
-#######################################
-
-SmearTheJet 1
-GenMatchingDeltaR 0.4
 ```
 
 ### EE noise jet veto (2017)

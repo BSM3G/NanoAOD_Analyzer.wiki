@@ -67,6 +67,14 @@ ApplyMETxyShiftCorrections true
 ```
 It is recommended to include these corrections in your studies, specially if any of your key kinematic variables for your signal or control region studies rely on the phi coordinate of MET. The validation for 2016 has been performed already and found in the presentation linked above.
 
+### Additional pileup corrections based on NPV (Last update: March 9, 2021)
+Given the disagreement of data/MC in the MET distribution for a standard candle Z(->mumu)+jets control region, several studies were performed to understand the source of the disagreement. All of them point to a correlation of the mismodeling of pileup activity in simulation. Therefore, a new set of event weights was derived in this CR, correcting the shape of the number of primary vertices (NPV) distribution in simulation to match the observed one in data. These weights work as an additional pileup correction and had an impact on improving the data/MC agreement in the MET distribution in this particular region. In order to include these corrections a new flag has been added (`ApplyNPVweights`):
+```
+UsePileUpWeight true
+ApplyNPVweights true
+```
+**At the moment these weights are available only for 2016 (update: March 9, 2021)**. The weight derivation for 2017 and 2018 is in progress. Information about the derivation and validation of these weights can be found [here (slides 37-43)](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). 
+
 ### L1 Pre-firing Weights (Last update: February 1, 2021)
 In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring). 
 

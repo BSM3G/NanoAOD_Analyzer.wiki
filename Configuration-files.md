@@ -60,14 +60,14 @@ This file includes several options that apply globally to all events. Everything
 Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
 
 
-### MET xy-shift corrections (Last update: March 9, 2021)
+### MET xy-shift corrections (Last update: March 15, 2021)
 In Run II, a modulation of the MET in phi has been observed for data and MC. Therefore, additional corrections to handle this asymmetry have been derived per year for data and simulation. These corrections are applied to the type-I corrected MET. More details about the asymmetry, corrections and implementations can be found in this [presentation (slides 31-36)](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). These corrections are available for each year and can be applied by using the following flag:
 ```
 ApplyMETxyShiftCorrections true
 ```
 It is recommended to include these corrections in your studies, specially if any of your key kinematic variables for your signal or control region studies rely on the phi coordinate of MET. The validation for 2016 has been performed already and found in the presentation linked above.
 
-### Additional pileup corrections based on NPV (Last update: March 9, 2021)
+### Additional pileup corrections based on NPV (Last update: March 15, 2021)
 Given the disagreement of data/MC in the MET distribution for a standard candle Z(->mumu)+jets control region, several studies were performed to understand the source of the disagreement. All of them point to a correlation of the mismodeling of pileup activity in simulation. Therefore, a new set of event weights was derived in this CR, correcting the shape of the number of primary vertices (NPV) distribution in simulation to match the observed one in data. These weights work as an additional pileup correction and had an impact on improving the data/MC agreement in the MET distribution in this particular region. In order to include these corrections a new flag has been added (`ApplyNPVweights`):
 ```
 UsePileUpWeight true
@@ -347,7 +347,7 @@ ApplyETauFakeRateESSF 1
 
 ## Jet_info.in
 
-### Jet energy corrections (Last update: March 9, 2021)
+### Jet energy corrections (Last update: March 15, 2021)
 
 In order to improve the data to MC agreement, jet energy resolution scale factors can be applied to MC for the nominal 4-momenta of jets (not only when studying systematics). The recommendation for analysis is that we include these effects and propagate them to MET. This is done with the newly integrated `Analyzer::applyJetEnergyCorrections` function. Make sure that in your `Jet_info.in` file, you would have to set the option `SmearTheJet` to true, under the `Smear` block (at the moment, this is only done for AK4 jets):
 The recommended value for dR between the reconstructed jet and gen-level jet is R_{cone AK4-jet} / 2 = 0.4 / 2 = 0.2. Therefore, the parameter `GenMatchingDeltaR` should be set to 0.2. 
@@ -370,11 +370,12 @@ Here is a description of the last three flags:
    * `MuonMatchingDeltaR`: in order to know if the energy of a jet will be smeared or not, one needs to check if the jet overlaps with a genuine muon. The parameter given to this flag will establish the minimum separation in R between the jet and any close muons. We're setting it to be R_(cone, AK4 jet). 
    * `ModifiedPUsmearing`: The VBF SUSY team proposed a slightly modified approach to smear the jet energies, by considering an extra requirement on jets to be smeared. Specifically, each jet that is not matched to a gen-level jet, must pass the tight pileup jet ID in order to be smeared; otherwise this jet's energy won't be smeared. More details about the implementation and results can be found in the presentation [here](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). **If you would like to stick to the official recipe to smear jet energies, please set this option to 0. Otherwise, you can test this by setting the option to 1.**
 
-### Jet identification (Last update: February 1, 2021)
-Between 2016 and 2017-2018 the jet ID requirements changed. In 2016, the recommendation is to use Loose jet ID whereas for 2017 and 2018 the Tight jet ID is recommended. Therefore, a new option that allows to select Tight ID was added under all blocks in `Jet_info.in`:
+### Jet identification (Last update: March 15, 2021)
+Between 2016 and 2017-2018 the jet ID requirements changed. In 2016, the recommendation is to use Loose jet ID whereas for 2017 and 2018 the Tight jet ID is recommended. Recently we also implemented the TightLepVeto ID, available for all years. The available options under any of the blocks in `Jet_info.in` are:
 ```
 ApplyLooseID 1
 ApplyTightID 0
+ApplyTightLepVetoID 0
 ```
 Only one of these can be set to 1 (true).
 

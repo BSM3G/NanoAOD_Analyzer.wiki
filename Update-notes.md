@@ -1,12 +1,12 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
-## Update: March 9, 2021.
+## Update: March 15, 2021.
 
 ### New features
 * **MET xy-shift corrections**: these corrections take care of the phi-asymmetry observed both for data and simulation. Corrections are available for all three years in Run II and more details about how to activate them are given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#met-xy-shift-corrections-last-update-march-9-2021).
 * **Additional strategy to smear jet energy resolution (optional)**: a different approach proposed by the VBF SUSY team has been implemented as an alternative to the official recipe for jet energy smearing in CMS. More information is given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#jet-energy-corrections-last-update-march-9-2021) and the references therein.
-* **Additional pileup correction based on the number of primary vertices (optional)**: A new set of event weights was derived from a standard candle Z(->mumu)+jets control region, correcting the shape of the number of primary vertices distribution in simulation to match the observed one in data. These weights work as an additional pileup correction and had an impact on improving the data/MC agreement in the MET distribution in this particular region. **At the moment these weights are available only for 2016 (update: March 9, 2021)**. The weight derivation for 2017 and 2018 is in progress. Information on how to include these corrections is given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#additional-pileup-corrections-based-on-npv-last-update-march-9-2021). 
-
+* **Additional pileup correction based on the number of primary vertices (optional)**: A new set of event weights was derived from a standard candle Z(->mumu)+jets control region, correcting the shape of the number of primary vertices distribution in simulation to match the observed one in data. These weights work as an additional pileup correction and had an impact on improving the data/MC agreement in the MET distribution in this particular region. **At the moment these weights are available only for 2016 (update: March 15, 2021)**. The weight derivation for 2017 and 2018 is in progress. Information on how to include these corrections is given [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#additional-pileup-corrections-based-on-npv-last-update-march-9-2021). 
+* **Jet TightLepVeto ID**: besides the typical PF jet ID working points we have been using so far (`Loose` and `Tight`), there is an additional working point: `TightLepVeto`. This has been implemented in the code, and can be called from `Jet_info.in` with the flag `ApplyTightLepVetoID`.
 
 ### Fixes
 * Revised propagation of JECs to raw MET to obtain type-I MET, removing muons from jets before correcting jet energy scale. 

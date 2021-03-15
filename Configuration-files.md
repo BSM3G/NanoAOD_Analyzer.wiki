@@ -40,21 +40,6 @@ The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reas
 
 # General
 
-## Cuts.in
-This file gives all of the multiplicity cuts that are made in the code.  The order of the cuts can be changed. The first variable is the name that corresponds to the CUTS enum value that holds the number of "good" particles that correspond to the name.  These are defined in the map called "cut_num" in `src/Analyzer.cc`. The next two numbers are the minimum and maximum number of particles allowed.  -1 corresponds to infinity, i.e.,
-```
-NParticleA 2 -1
-```
-means the particle "ParticleA" must have at least 2 particles. The cuts are applied cumulatively, so after a cut, only events that passed that cut will be considered in the next cut. If you want to see the histograms after a specific multiplicity cut, you can make that cut into a folder by putting `***` before the cut name.  The folder will hold histograms that were filled AFTER the cut is applied, i.e.
-```
-***NParticleB 0 0
-```
-means a folder with histograms filled after the cut of have exactly 0 of "ParticleB". In order to apply a cut on the MET, the option `METCut` should be set up as follows:
-``` 
-METCut 1 -1
-```
-The details related to this cut are stored in `Run_info.in`.
-
 ## Run_info.in
 This file includes several options that apply globally to all events. Everything is under the block called `Run`. 
 Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
@@ -250,6 +235,21 @@ To (de)activate it, you need to turn the following flag to (false) true:
 ApplyHEMVeto2018 true
 ``` 
 
+## Cuts.in
+This file gives all of the multiplicity cuts that are made in the code.  The order of the cuts can be changed. The first variable is the name that corresponds to the CUTS enum value that holds the number of "good" particles that correspond to the name.  These are defined in the map called "cut_num" in `src/Analyzer.cc`. The next two numbers are the minimum and maximum number of particles allowed.  -1 corresponds to infinity, i.e.,
+```
+NParticleA 2 -1
+```
+means the particle "ParticleA" must have at least 2 particles. The cuts are applied cumulatively, so after a cut, only events that passed that cut will be considered in the next cut. If you want to see the histograms after a specific multiplicity cut, you can make that cut into a folder by putting `***` before the cut name.  The folder will hold histograms that were filled AFTER the cut is applied, i.e.
+```
+***NParticleB 0 0
+```
+means a folder with histograms filled after the cut of have exactly 0 of "ParticleB". In order to apply a cut on the MET, the option `METCut` should be set up as follows:
+``` 
+METCut 1 -1
+```
+The details related to this cut are stored in `Run_info.in`.
+
 ### Gen_info.in
 New options have been added to apply gen-level cuts to hadronic tau candidates (GenVisTau collection, described [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau)):
 ```
@@ -270,80 +270,6 @@ LightLepMotherIDs 23. 24.
 
 # Particle definition
 The usage of these configuration files remains the same for Electrons, Muons and FatJets. Below the changes to the `Tau_info.in` and `Jet_info.in` files.
-
-## Tau_info.in
-
-### Isolation
-In the `Electron_info.in` and `Muon_info.in`, the isolation requirement is applied using the option
-```
-DoDiscrByIsolation 1
-IsoSumPtCutValue 0.0 0.15
-```
-where `IsoSumPtCutValue` is a pair-valued cut, with the first element being the _minimum isolation_ cone radius and the second element the _maximum isolation_ cone radius. 
-
-In `Tau_info.in` this cut is applied in a slightly different way:
-```
-DoDiscrByIsolation true
-DiscrByMinIsolation 16  
-DiscrByMaxIsolation 2
-FlipIsolationRequirement false
-```
-For taus, we use the tau ID isolation working points (discriminator against jets), where tighter isolation equals a reduced isolation cone radius and looser isolation means a wider cone:
-![tauisonewAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/newtauisosmall.png)
-In the example above, 16 = Medium and 2 = VVLoose. When you perform studies that require this cut, make sure that you use the minimum and maximum isolation in the right order, to avoid confusions. **This explanation applies to versions of the Analyzer released after April 2020**. 
-
-***IMPORTANT NOTE:*** Before May 2020, the _minimum isolation_ represented the _looser_ isolation working point and the _maximum isolation_ corresponded to the _tighter_ isolation working point:
-![oldtauisoAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/oldtauisosmall.png)
-If you have performed or are performing any studies with versions of the Analyzer prior to this date, this is the convention you were/should be using (min. iso. = looser WPs, max. iso. = tighter WPs). Version of the Analyzer after May 2020, use the convention explained in the diagram above. Please, make sure you are using the correct one. Read the reminder of the information taking that into consideration. 
-
-Also, there is an additional option that allows to flip the isolation requirement (`FlipIsolationRequirement`).
-Let's say you only need to apply **a single isolation cut** (for example, for tau ID efficiency studies). Then the only cut you should **modify is `DiscrByMinIsolation`**, **since `DiscrByMaxIsolation` will be ignored as long as the FlipIsolation is set to false**.
-Now, if you want to do data-driven background estimations (for example, QCD), where you want to calculate tight-to-loose ratio. This requires to flip the tau isolation requirement. Then you need to: 
-1. Set the `FlipIsolation` flag to `true`.
-2. Keep the nominal tau isolation cut in `DiscrByMinIsolation`, like in the case you only care about a single isolation cut. Usually here you will put the tighter requirement. In this example, we want min. iso. to be `Tight`.
-3. Change the `DiscrByMaxIsolation` requirement to the WP that you want to "flip" to. In our example, we want max. iso. to be `Loose`.
-
-When the `FlipIsolation` flag is `true`, **all tau candidates that fail the min. iso. requirement and pass the max. iso. requirement** will be kept, which is exactly what we need. 
-
-Just to make sure, some examples:
-
-**Example 1**: Require taus that *pass* tight ID isolation. In DeepTau, tight = 32 (for more information, see [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#Tau)).
-```
-DoDiscrByIsolation true                # The tau ID requirement will be applied.
-DiscrByMinIsolation 32                 # The working point selected is 32, in DeepTau this means Tight.
-FlipIsolationRequirement false         # Since the flag is set to false, taus that *pass* the MinIsolation requirement will be kept.
-DiscrByMaxIsolation 2                  # This option is ignored because FlipIsolationRequirement is set to false.
-```
-
-**Example 2**: Require taus that *fail tight ID isolation and pass loose ID*. In DeepTau, loose = 8 (for more information, see [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#Tau)).
-```
-DoDiscrByIsolation true                # The tau ID requirement will be applied.
-DiscrByMinIsolation 32                 # The working point selected is tight. This is the working point we want our taus to *fail*.
-FlipIsolationRequirement true          # Since the flag is set to true, taus that *fail* the MinIsolation AND *pass* the MaxIsolation will be kept.
-DiscrByMaxIsolation 8                  # In this option, we set the working point that taus will need to *pass*. In our case, this corresponds to the loose WP.
-```
-
-### Tau identification algorithms
-
-The current recommended identification algorithm is `DeepTauIDv2p1`. Up to April 2020, only the MVA-based ID was implemented in the framework. For versions on or after May 2020, the DeepTauID is available. For this, a new block was created in the `Tau_info.in` file:
-```
-//////////////////////////////
-             TauID
-////////////////////////////
-
-TauIDAlgorithm Tau_idDeepTau2017v2p1
-```
-The available options are: `Tau_idDeepTau2017v2p1` to use DeepTau or `Tau_idMVAoldDM2017v2` to use the latest MVA-based ID. If you don't have this block in your config file, the MVA-based ID will be set up by default.
-
-### Tau energy scale smearing (new)
-You can apply tau energy scale corrections to hadronic taus with the following option:
-```
-SmearTheParticle 1
-```
-The current recommendation from the Tau POG is to include these corrections for analysis. Have a look at the Tau POG recommendations [here]( https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2). It is also possible to apply a e->tau fake energy scale correction to the tau 4-momentum (only available for DeepTau). This can be done by setting the following flag to `1`:
-```
-ApplyETauFakeRateESSF 1
-```
 
 ## Jet_info.in
 
@@ -417,4 +343,78 @@ JMatchingDeltaR 0.8
 A new option that drops jets in the problematic region in 2017 has been added under each block of the `Jet_info.in` file. When analyzing 2017 data, **make sure to set this flag to True for both data and MC**:
 ```
 Apply2017EEnoiseVeto true
+```
+
+## Tau_info.in
+
+### Isolation
+In the `Electron_info.in` and `Muon_info.in`, the isolation requirement is applied using the option
+```
+DoDiscrByIsolation 1
+IsoSumPtCutValue 0.0 0.15
+```
+where `IsoSumPtCutValue` is a pair-valued cut, with the first element being the _minimum isolation_ cone radius and the second element the _maximum isolation_ cone radius. 
+
+In `Tau_info.in` this cut is applied in a slightly different way:
+```
+DoDiscrByIsolation true
+DiscrByMinIsolation 16  
+DiscrByMaxIsolation 2
+FlipIsolationRequirement false
+```
+For taus, we use the tau ID isolation working points (discriminator against jets), where tighter isolation equals a reduced isolation cone radius and looser isolation means a wider cone:
+![tauisonewAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/newtauisosmall.png)
+In the example above, 16 = Medium and 2 = VVLoose. When you perform studies that require this cut, make sure that you use the minimum and maximum isolation in the right order, to avoid confusions. **This explanation applies to versions of the Analyzer released after April 2020**. 
+
+***IMPORTANT NOTE:*** Before May 2020, the _minimum isolation_ represented the _looser_ isolation working point and the _maximum isolation_ corresponded to the _tighter_ isolation working point:
+![oldtauisoAnalyzer](https://github.com/VandyHEP/NanoAOD_Analyzer/blob/BrendaFE-dev/oldtauisosmall.png)
+If you have performed or are performing any studies with versions of the Analyzer prior to this date, this is the convention you were/should be using (min. iso. = looser WPs, max. iso. = tighter WPs). Version of the Analyzer after May 2020, use the convention explained in the diagram above. Please, make sure you are using the correct one. Read the reminder of the information taking that into consideration. 
+
+Also, there is an additional option that allows to flip the isolation requirement (`FlipIsolationRequirement`).
+Let's say you only need to apply **a single isolation cut** (for example, for tau ID efficiency studies). Then the only cut you should **modify is `DiscrByMinIsolation`**, **since `DiscrByMaxIsolation` will be ignored as long as the FlipIsolation is set to false**.
+Now, if you want to do data-driven background estimations (for example, QCD), where you want to calculate tight-to-loose ratio. This requires to flip the tau isolation requirement. Then you need to: 
+1. Set the `FlipIsolation` flag to `true`.
+2. Keep the nominal tau isolation cut in `DiscrByMinIsolation`, like in the case you only care about a single isolation cut. Usually here you will put the tighter requirement. In this example, we want min. iso. to be `Tight`.
+3. Change the `DiscrByMaxIsolation` requirement to the WP that you want to "flip" to. In our example, we want max. iso. to be `Loose`.
+
+When the `FlipIsolation` flag is `true`, **all tau candidates that fail the min. iso. requirement and pass the max. iso. requirement** will be kept, which is exactly what we need. 
+
+Just to make sure, some examples:
+
+**Example 1**: Require taus that *pass* tight ID isolation. In DeepTau, tight = 32 (for more information, see [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#Tau)).
+```
+DoDiscrByIsolation true                # The tau ID requirement will be applied.
+DiscrByMinIsolation 32                 # The working point selected is 32, in DeepTau this means Tight.
+FlipIsolationRequirement false         # Since the flag is set to false, taus that *pass* the MinIsolation requirement will be kept.
+DiscrByMaxIsolation 2                  # This option is ignored because FlipIsolationRequirement is set to false.
+```
+
+**Example 2**: Require taus that *fail tight ID isolation and pass loose ID*. In DeepTau, loose = 8 (for more information, see [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#Tau)).
+```
+DoDiscrByIsolation true                # The tau ID requirement will be applied.
+DiscrByMinIsolation 32                 # The working point selected is tight. This is the working point we want our taus to *fail*.
+FlipIsolationRequirement true          # Since the flag is set to true, taus that *fail* the MinIsolation AND *pass* the MaxIsolation will be kept.
+DiscrByMaxIsolation 8                  # In this option, we set the working point that taus will need to *pass*. In our case, this corresponds to the loose WP.
+```
+
+### Tau identification algorithms
+
+The current recommended identification algorithm is `DeepTauIDv2p1`. Up to April 2020, only the MVA-based ID was implemented in the framework. For versions on or after May 2020, the DeepTauID is available. For this, a new block was created in the `Tau_info.in` file:
+```
+//////////////////////////////
+             TauID
+////////////////////////////
+
+TauIDAlgorithm Tau_idDeepTau2017v2p1
+```
+The available options are: `Tau_idDeepTau2017v2p1` to use DeepTau or `Tau_idMVAoldDM2017v2` to use the latest MVA-based ID. If you don't have this block in your config file, the MVA-based ID will be set up by default.
+
+### Tau energy scale smearing (new)
+You can apply tau energy scale corrections to hadronic taus with the following option:
+```
+SmearTheParticle 1
+```
+The current recommendation from the Tau POG is to include these corrections for analysis. Have a look at the Tau POG recommendations [here]( https://twiki.cern.ch/twiki/bin/viewauth/CMS/TauIDRecommendationForRun2). It is also possible to apply a e->tau fake energy scale correction to the tau 4-momentum (only available for DeepTau). This can be done by setting the following flag to `1`:
+```
+ApplyETauFakeRateESSF 1
 ```

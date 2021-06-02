@@ -44,6 +44,12 @@ The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reas
 This file includes several options that apply globally to all events. Everything is under the block called `Run`. 
 Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
 
+### Additional EE noise event veto for 2017 data (Last update: June 3, 2021)
+After studying the modification of the official recipe to derive JER corrections for jets in 2017, some remaining effects from the EE noise and mis-calibration are present in data, specifically in the jet pT region between 50 and 80 GeV and 2.65 < |eta| < 3.14. This problem shows up only in data eras 2017E and 2017F. Therefore a new event veto was developed and implemented to reject events with one or more jets with these problematic (pt, eta) regions only for the affected eras. It was implemented as a new flag in the `Run_info.in` configuration file:
+```
+ApplyEEnoiseVeto2017EF true
+```
+**There is NO need to run separately data taking eras 2017E and 2017F, since this functionality checks internally the era and applies the veto only to those that are affected**. This flag should be turned on for data and off for running over simulation. More details about the event veto can be found [here (slides 23-29)](https://indico.cern.ch/event/1042496/contributions/4379578/attachments/2251987/3820367/BrendaFabelaEnriquez_VBFSUSY_METstudies_METMeeting_May26_2021.pdf)
 
 ### MET xy-shift corrections (Last update: March 15, 2021)
 In Run II, a modulation of the MET in phi has been observed for data and MC. Therefore, additional corrections to handle this asymmetry have been derived per year for data and simulation. These corrections are applied to the type-I corrected MET. More details about the asymmetry, corrections and implementations can be found in this [presentation (slides 31-36)](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). These corrections are available for each year and can be applied by using the following flag:
@@ -58,7 +64,7 @@ Given the disagreement of data/MC in the MET distribution for a standard candle 
 UsePileUpWeight true
 ApplyNPVweights true
 ```
-**At the moment these weights are available only for 2016 (update: March 9, 2021)**. The weight derivation for 2017 and 2018 is in progress. Information about the derivation and validation of these weights can be found [here (slides 37-43)](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). 
+**At the moment these weights are available 2016-2018 (update: June 3, 2021)**. Information about the derivation and validation of these weights can be found [here (slides 37-43)] (https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). 
 
 ### L1 Pre-firing Weights (Last update: February 1, 2021)
 In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring). 
@@ -250,7 +256,86 @@ METCut 1 -1
 ```
 The details related to this cut are stored in `Run_info.in`.
 
-### Gen_info.in
+### Gen_info.in (Last update: June 3, 2021)
+
+Kinematic and mother particle ID requirements can now be applied to gen-level electrons and muons separately:
+```
+DiscrElecByPtAndEta   false
+ElecPtCut  -10.0    100000.0
+ElecEtaCut  10.0
+DiscrElecByMotherID   0
+ElecMotherIDs   15.   15.
+
+DiscrMuonByPtAndEta   false
+MuonPtCut   -10.0   100000.0
+MuonEtaCut   10.0
+DiscrMuonByMotherID   0
+MuonMotherIDs    15.   15.
+```
+In the case of the `MotherIDs` requirement, it can be done as a pair-valued cut (explained below) or as a list of values for different IDs, for example:
+```
+MuonMotherIDs    5 15 23 24
+```
+This can be done for electrons, muons, taus (before decays) and hadronic taus at gen-level. For cases in which the mother particle ID is the same as the one for the lepton, a loop was implemented to look for the first mother particle ID with ID different to that of the gen-particle studied. This accounts for possible momentum corrections that some leptons receive in the hadronization process. 
+
+In addition, a new flag that is independent from the mother PID requirement, has been implement to remove leptons coming from pileup particles. The way it is defined is as follows: the index of the mother particles is traced back until it is == -1. Only the initial state particles will have this mother particle index in the GenPart collection. The initial quarks/gluons that initiated the hard-scatter process usually are listed with indices 0 and 1. Therefore if the mother particle index is -1 and the particle index is different from 0 or 1, it most likely will come from a pileup particle (not from the hard scatter process (see below an example taken from a VBF SUSY signal sample):
+```
+index =  0,  pdg_id:    1     p_T:          0  phi:          0  status:  21    mother particle index =  -1
+index =  1,  pdg_id:    2     p_T:          0  phi:          0  status:  21    mother particle index =  -1
+index =  2,  pdg_id: 1000015  p_T:      253.5  phi:   -1.34375  status:  22    mother particle index =   0
+index =  3,  pdg_id: 1000015  p_T:        311  phi:     1.9375  status:  22    mother particle index =   0
+index =  4,  pdg_id:    2     p_T:     52.875  phi:   0.233887  status:  23    mother particle index =   0
+index =  5,  pdg_id:    1     p_T:     55.625  phi:   -1.50781  status:  23    mother particle index =   0
+index =  6,  pdg_id: 1000015  p_T:        263  phi:   -1.33594  status:  44    mother particle index =   2
+index =  7,  pdg_id: 1000015  p_T:        308  phi:     1.9375  status:  44    mother particle index =   3
+index =  8,  pdg_id: 1000015  p_T:        264  phi:   -1.33984  status:  44    mother particle index =   6
+index =  9,  pdg_id: 1000015  p_T:        307  phi:    1.94141  status:  44    mother particle index =   7
+index = 10,  pdg_id: 1000015  p_T:        264  phi:   -1.33984  status:  44    mother particle index =   8
+index = 11,  pdg_id: 1000015  p_T:        307  phi:    1.94141  status:  44    mother particle index =   9
+index = 12,  pdg_id: 1000015  p_T:        263  phi:   -1.33984  status:  62    mother particle index =  10
+index = 13,  pdg_id: 1000015  p_T:        307  phi:    1.94141  status:  62    mother particle index =  11
+index = 14,  pdg_id: 1000022  p_T:      232.5  phi:   -1.40234  status:   1    mother particle index =  12
+index = 15,  pdg_id:   15     p_T:       34.5  phi:   -0.90625  status:   2    mother particle index =  12
+index = 16,  pdg_id: 1000022  p_T:        290  phi:    1.98047  status:   1    mother particle index =  13
+index = 17,  pdg_id:   15     p_T:    21.0625  phi:    1.35547  status:   2    mother particle index =  13
+index = 18,  pdg_id:  421     p_T:   0.336914  phi:    0.25293  status:   2    mother particle index =  -1
+index = 19,  pdg_id:  423     p_T:   0.475586  phi:   -2.23438  status:   2    mother particle index =  -1
+index = 20,  pdg_id:    2     p_T:    21.1875  phi:   0.478516  status:  71    mother particle index =   4
+index = 21,  pdg_id:  421     p_T:    3.01562  phi:  -0.106445  status:   2    mother particle index =  -1
+index = 22,  pdg_id:  411     p_T:     4.5625  phi:   -1.17969  status:   2    mother particle index =  -1
+index = 23,  pdg_id:    1     p_T:     38.625  phi:   -1.42188  status:  71    mother particle index =   5
+index = 24,  pdg_id:   21     p_T:      39.25  phi:   -1.42578  status:  71    mother particle index =   5
+index = 25,  pdg_id:  423     p_T:    7.23438  phi:   -1.14453  status:   2    mother particle index =   5
+index = 26,  pdg_id:    2     p_T:         20  phi:  -0.231934  status:  71    mother particle index =   4
+index = 27,  pdg_id:   21     p_T:     22.625  phi:    2.07812  status:  71    mother particle index =  -1
+index = 28,  pdg_id:  421     p_T:    1.70312  phi:    1.01953  status:   2    mother particle index =   5
+index = 29,  pdg_id:  421     p_T:    1.28125  phi:    1.56641  status:   2    mother particle index =  -1
+index = 30,  pdg_id: 4132     p_T:   0.871094  phi:   -2.35938  status:   2    mother particle index =  -1
+index = 31,  pdg_id:   16     p_T:    16.6875  phi:  -0.892578  status:   1    mother particle index =  15
+index = 32,  pdg_id:   13     p_T:    7.21875  phi:  -0.984375  status:   1    mother particle index =  15
+index = 33,  pdg_id:   14     p_T:    10.6875  phi:  -0.873047  status:   1    mother particle index =  15
+index = 34,  pdg_id:   16     p_T:      10.25  phi:    1.30859  status:   1    mother particle index =  17
+index = 35,  pdg_id:  111     p_T:    5.73437  phi:    1.42578  status:   2    mother particle index =  17
+index = 36,  pdg_id:  211     p_T:    5.10938  phi:      1.375  status:   1    mother particle index =  17
+index = 37,  pdg_id:  421     p_T:   0.482422  phi:   -2.20312  status:   2    mother particle index =  19
+index = 38,  pdg_id:   13     p_T:   0.317383  phi:   -1.98438  status:   1    mother particle index =  21
+index = 39,  pdg_id:   14     p_T:    0.28125  phi:   0.505859  status:   1    mother particle index =  21
+index = 40,  pdg_id:  421     p_T:     6.5625  phi:   -1.14844  status:   2    mother particle index =  25
+index = 41,  pdg_id:   22     p_T:    3.66406  phi:    1.41797  status:   1    mother particle index =  35
+index = 42,  pdg_id:   22     p_T:    2.07031  phi:     1.4375  status:   1    mother particle index =  35
+```
+An example of a lepton NOT coming from pileup, in this case a muon with id = 13, is for particle with index = 32, which is a final state muon (status = 1). This muon has mother particle index = 15, which is a tau lepton. The mother particle indices starting with the tau (tracing back are): 12 (pdg_id = 1000015), 10 (pdg_id = 1000015), 8 (pdg_id = 1000015), 6 (pdg_id = 1000015), 2 (pdg_id = 1000015), 0 (pdg_id = 1) and -1. So, the first particle in this chain was the initial up quark with index = 0. Therefore, **this is a muon from the hard scatter process**.
+
+Now, let's take the muon with index = 38. This is also a final state muon, with mother particle index = 21, which is a D0 meson (pdg_id = 421. For reference, see MC particle numbering scheme from the PDG [here](https://pdg.lbl.gov/2020/reviews/rpp2020-rev-monte-carlo-numbering.pdf)). The mother particle index for the D0 meson is -1, **therefore is not a meson coming from the hard-scatter and the final state muon coming from its decay can be classified as a muon from pileup. **
+
+The flags that check this characteristic for each lepton are:
+```
+DiscrElecByNotFromPileup true
+DiscrMuonByNotFromPileup true
+DiscrTauByNotFromPileup true
+```
+and can be added as appropriate for your studies. 
+
 New options have been added to apply gen-level cuts to hadronic tau candidates (GenVisTau collection, described [here](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau)):
 ```
 DiscrHadTauByPtAndEta true
@@ -261,11 +346,7 @@ TauDecayModes		0    15
 ```
 For the decay modes, all numbers between 0 and 15 are considered (this is a pair-valued cut). See [`GenVisTau_status`](https://cms-nanoaod-integration.web.cern.ch/integration/master-cmsswmaster/mc102X_doc.html#GenVisTau) to know the corresponding number codes to select taus according to decay modes at gen-level. If you want a specific code, just set both values of the pair to the same code (for example, `TauDecayModes		1    1`). 
 
-You can also apply mother ID requirements for gen-level electrons and muons. This is also a pair-valued cut.
-```
-DiscrLightLepByMotherID 0
-LightLepMotherIDs 23. 24.
-```
+
 ***
 
 # Particle definition
@@ -273,12 +354,12 @@ The usage of these configuration files remains the same for Electrons, Muons and
 
 ## Jet_info.in
 
-### Jet energy corrections (Last update: March 15, 2021)
+### Jet energy corrections (Last update: June 3, 2021)
 
 In order to improve the data to MC agreement, jet energy resolution scale factors can be applied to MC for the nominal 4-momenta of jets (not only when studying systematics). The recommendation for analysis is that we include these effects and propagate them to MET. This is done with the newly integrated `Analyzer::applyJetEnergyCorrections` function. Make sure that in your `Jet_info.in` file, you would have to set the option `SmearTheJet` to true, under the `Smear` block (at the moment, this is only done for AK4 jets):
 The recommended value for dR between the reconstructed jet and gen-level jet is R_{cone AK4-jet} / 2 = 0.4 / 2 = 0.2. Therefore, the parameter `GenMatchingDeltaR` should be set to 0.2. 
 
-In the latest version of the Analyzer (**March 9, 2021**), some flags were removed, leaving the `Smear` block as follows:
+In the latest version of the Analyzer (**March 15, 2021**), some flags were removed, leaving the `Smear` block as follows:
 
 ```
 ########################################
@@ -290,11 +371,20 @@ GenMatchingDeltaR 0.2
 ResolutionMatching 1
 MuonMatchingDeltaR  0.4
 ModifiedPUsmearing 0
+ModifiedForwardSmearing 0	
+CombinedModifiedSmearing 0
 ```
 Here is a description of the last three flags:
    * `ResolutionMatching`: this option adds an additional condition based on the absolute difference between the pTs of the reconstructed level jet and that that is matched at generator level. This is the official method to do gen-level matching for jet energy smearing at CMS.
    * `MuonMatchingDeltaR`: in order to know if the energy of a jet will be smeared or not, one needs to check if the jet overlaps with a genuine muon. The parameter given to this flag will establish the minimum separation in R between the jet and any close muons. We're setting it to be R_(cone, AK4 jet). 
    * `ModifiedPUsmearing`: The VBF SUSY team proposed a slightly modified approach to smear the jet energies, by considering an extra requirement on jets to be smeared. Specifically, each jet that is not matched to a gen-level jet, must pass the tight pileup jet ID in order to be smeared; otherwise this jet's energy won't be smeared. More details about the implementation and results can be found in the presentation [here](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). **If you would like to stick to the official recipe to smear jet energies, please set this option to 0. Otherwise, you can test this by setting the option to 1.**
+
+In the update from **June 3, 2021**, two more flags were implemented for different recipes to derive the JER corrections (see full presentation [here](https://indico.cern.ch/event/1042496/contributions/4379578/attachments/2251987/3820367/BrendaFabelaEnriquez_VBFSUSY_METstudies_METMeeting_May26_2021.pdf)):
+   * `ModifiedForwardSmearing`: This a second modification (independent of the previous one) that the VBF SUSY team proposed to smear the jet energies. Jets with pT < 50 GeV and |eta| > 2.5 are not smeared.
+   * `CombinedModifiedSmearing`: This a third proposal from the VBF SUSY team, in which `ModifiedPUsmearing` and `ModifiedForwardSmearing` are combined as described [here (slide 9)](https://indico.cern.ch/event/1042496/contributions/4379578/attachments/2251987/3820367/BrendaFabelaEnriquez_VBFSUSY_METstudies_METMeeting_May26_2021.pdf).
+
+
+#### If all three flags (`ModifiedPUsmearing`, `ModifiedForwardSmearing` and `CombinedModifiedSmearing`) are set to 0, then the official recipe is applied. Otherwise, only one of the three flags can be set to 1 in order to apply a specific modified recipe.
 
 ### Jet identification (Last update: March 15, 2021)
 Between 2016 and 2017-2018 the jet ID requirements changed. In 2016, the recommendation is to use Loose jet ID whereas for 2017 and 2018 the Tight jet ID is recommended. Recently we also implemented the TightLepVeto ID, available for all years. The available options under any of the blocks in `Jet_info.in` are:
@@ -344,6 +434,7 @@ A new option that drops jets in the problematic region in 2017 has been added un
 ```
 Apply2017EEnoiseVeto true
 ```
+**IMPORTANT NOTE (June 3, 2021)**: this veto removes noisy jets from the jet vector in each event. It is different to the EE noise **event veto** implemented in the updated code from **June 3, 2021** and both of them must be applied at the same time in data (the event veto in `Run_info.in` does not apply to MC).
 
 ## Tau_info.in
 
@@ -409,7 +500,7 @@ TauIDAlgorithm Tau_idDeepTau2017v2p1
 ```
 The available options are: `Tau_idDeepTau2017v2p1` to use DeepTau or `Tau_idMVAoldDM2017v2` to use the latest MVA-based ID. If you don't have this block in your config file, the MVA-based ID will be set up by default.
 
-### Tau energy scale smearing (new)
+### Tau energy scale smearing (Last update: August 7, 2020)
 You can apply tau energy scale corrections to hadronic taus with the following option:
 ```
 SmearTheParticle 1
@@ -418,3 +509,11 @@ The current recommendation from the Tau POG is to include these corrections for 
 ```
 ApplyETauFakeRateESSF 1
 ```
+
+### Other useful flags (Last update: June 3, 2021)
+A new flag has been implemented to check the MC truth for a reconstructed tau based on the available information in NanoAOD samples. The branch [Tau_genPartFlav](https://cms-nanoaod-integration.web.cern.ch/integration/master-102X/mc102X_doc.html#Tau) provides the information of the "flavor" of genParticle for MC matching to status==2 (before decays): 1 = prompt electron, 2 = prompt muon, 3 = tau->e decay, 4 = tau->mu decay, 5 = hadronic decay, 0 = unknown or unmatched. The flag below is intended to select reconstructed hadronic taus with "status" within certain range (pair-like range):
+```
+DiscrByGenMatchingStatus true
+GenMatchingStatusRange 3  5
+``` 
+In the example above, the taus selected can have a genParticle flavor equal to 3, 4 or 5 and represent genuine tau decays to leptons and hadrons. This could be useful for cases where the fake-rate from electrons and muons is studied (by selecting reconstructed hadronic taus with `GenMatchingStatusRange 3 4`) or to only get genuine hadronic taus (`GenMatchingStatusRange 5 5`). 

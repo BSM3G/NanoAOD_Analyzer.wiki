@@ -45,7 +45,7 @@ This file includes several options that apply globally to all events. Everything
 Here we have information related to pileup, event weights, gen-level selections, triggers, MET and more advanced options like mu->nu emulation.
 
 ### Additional EE noise event veto for 2017 data (Last update: June 3, 2021)
-After studying the modification of the official recipe to derive JER corrections for jets in 2017, some remaining effects from the EE noise and mis-calibration are present in data, specifically in the jet pT region between 50 and 80 GeV and 2.65 < |eta| < 3.14. This problem shows up only in data eras 2017E and 2017F. Therefore a new event veto was developed and implemented to reject events with one or more jets with these problematic (pt, eta) regions only for the affected eras. It was implemented as a new flag in the `Run_info.in` configuration file:
+After studying the modification of the official recipe to derive JER corrections for jets in 2017, some remaining effects from the EE noise and mis-calibration are present in data, specifically for jets with 50 < pT < 80 GeV and 2.65 < |eta| < 3.14. **This problem shows up only in data eras 2017E and 2017F**. Therefore a new event veto was developed and implemented to reject events with one or more jets with these problematic (pT, eta) regions only for the affected eras. It was implemented as a new flag in the `Run_info.in` configuration file:
 ```
 ApplyEEnoiseVeto2017EF true
 ```
@@ -64,7 +64,7 @@ Given the disagreement of data/MC in the MET distribution for a standard candle 
 UsePileUpWeight true
 ApplyNPVweights true
 ```
-**At the moment these weights are available 2016-2018 (update: June 3, 2021)**. Information about the derivation and validation of these weights can be found [here (slides 37-43)] (https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf). 
+**At the moment these weights are available 2016-2018 (update: June 3, 2021)**. Information about the derivation and validation of these weights can be found [here (slides 37-43)](https://indico.cern.ch/event/1015541/contributions/4262100/attachments/2202648/3725944/BrendaFabelaEnriquez_VBFSUSY2L_BSM3G_March5_2021.pdf).
 
 ### L1 Pre-firing Weights (Last update: February 1, 2021)
 In 2016 & 2017, the gradual timing shift of ECAL was not properly propagated, leading to a significant fraction of high eta L1 trigger primitives (TP) being mistakenly associated to the previous bunch crossing. The result is that events can self veto if a significant amount of ECAL energy is found in the region of 2.<|eta|<3. This effect is not described by the simulations, and therefore weights have been added to correct for this. These weights should only be applied to 2016 & 2017 samples. More information can be found [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/L1ECALPrefiringWeightRecipe) and [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/EgammaRunIIRecommendations#L1_Prefiring). 

@@ -1,5 +1,13 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: June 3, 2021.
+
+### New features
+* 
+
+### Fixes
+ *
+
 ## Update: March 15, 2021.
 
 ### New features
@@ -11,7 +19,6 @@ In this page, you can find information on what has changed in each version of th
 ### Fixes
 * Revised propagation of JECs to raw MET to obtain type-I MET, removing muons from jets before correcting jet energy scale. 
 * Revised propagation of JERCs to type-I MET, removing muons from jets before correcting jet energy resolution.
-
 
 ## Update: February 1, 2021.
 

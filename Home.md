@@ -12,7 +12,7 @@ Some notes that can help you with troubleshooting from previous versions of the 
 At the moment we run our framework at the Fermilab LPC cluster. Instructions on how to get and set up your computing accounts and run the Analyzer framework on LPC can be found at the [NanoAOD Submission wiki page](https://github.com/VandyHEP/NanoAOD_Submission_052019/wiki).
 
 ## NanoAOD Analyzer versions
-**Latest NanoAOD Analyzer version (master) updated on: March 15, 2021.**
+**Latest NanoAOD Analyzer version (master) updated on: June 3, 2021.**
 
 To make sure you are working with the latest version, type the following commands in your `NanoAOD_Analyzer` directory:
 ```

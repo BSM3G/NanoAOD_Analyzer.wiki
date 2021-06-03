@@ -326,7 +326,7 @@ index = 42,  pdg_id:   22     p_T:    2.07031  phi:     1.4375  status:   1    m
 ```
 An example of a lepton NOT coming from pileup, in this case a muon with id = 13, is for particle with index = 32, which is a final state muon (status = 1). This muon has mother particle index = 15, which is a tau lepton. The mother particle indices starting with the tau (tracing back are): 12 (pdg_id = 1000015), 10 (pdg_id = 1000015), 8 (pdg_id = 1000015), 6 (pdg_id = 1000015), 2 (pdg_id = 1000015), 0 (pdg_id = 1) and -1. So, the first particle in this chain was the initial up quark with index = 0. Therefore, **this is a muon from the hard scatter process**.
 
-Now, let's take the muon with index = 38. This is also a final state muon, with mother particle index = 21, which is a D0 meson (pdg_id = 421. For reference, see MC particle numbering scheme from the PDG [here](https://pdg.lbl.gov/2020/reviews/rpp2020-rev-monte-carlo-numbering.pdf)). The mother particle index for the D0 meson is -1, **therefore is not a meson coming from the hard-scatter and the final state muon coming from its decay can be classified as a muon from pileup.**
+Now, let's take the muon with index = 38. This is also a final state muon, with mother particle index = 21, which is a D0 meson (pdg_id = 421). For reference, see MC particle numbering scheme from the PDG [here](https://pdg.lbl.gov/2020/reviews/rpp2020-rev-monte-carlo-numbering.pdf)). The mother particle index for the D0 meson is -1, **therefore is not a meson coming from the hard-scatter and the final state muon coming from its decay can be classified as a muon from pileup.**
 
 The flags that check this characteristic for each lepton are:
 ```

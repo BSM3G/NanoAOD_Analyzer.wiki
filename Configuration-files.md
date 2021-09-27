@@ -32,7 +32,8 @@ Currently, the relevant configuration files in the analyzer are:
 |`Run_info.in`| `Muon_info.in` | `ElectronJet_info.in` | `Hist_syst_entries.in` | | 
 | `Gen_info.in` | `Tau_info.in` | `ElectronTau_info.in` | | | 
 | | `Jet_info.in` | `MuonElectron_info.in` | | | 
-| | `FatJet_info.in` | `MuonTau_info.in` | | |  
+| | `FatJet_info.in` | `MuonTau_info.in` | | | 
+| | `Photon_info.in` | `MuonTau_info.in` | | |  
 
 The files `ControlRegions.in` and `VBFCuts_info.in` are kept for historical reasons but are not part of the latest version of the Analyzer. The descriptions below highlight the main changes to several of these files.
 
@@ -241,7 +242,16 @@ To (de)activate it, you need to turn the following flag to (false) true:
 ApplyHEMVeto2018 true
 ``` 
 
-## Cuts.in
+## Cuts.in 
+
+### Photon multiplicity cuts (Last update: September 28, 2021)
+Given that now selections can be applied to photons, there are two additional flags in Cuts.in which take care of applying photon multiplicity cuts:
+```
+NRecoPhoton1          0    -1
+NRecoPhoton2          0    -1
+```
+### General description
+
 This file gives all of the multiplicity cuts that are made in the code.  The order of the cuts can be changed. The first variable is the name that corresponds to the CUTS enum value that holds the number of "good" particles that correspond to the name.  These are defined in the map called "cut_num" in `src/Analyzer.cc`. The next two numbers are the minimum and maximum number of particles allowed.  -1 corresponds to infinity, i.e.,
 ```
 NParticleA 2 -1
@@ -361,6 +371,11 @@ DoDiscrByLooseID 0 # (0 or 1)
 DoDiscrByMediumID 0 # (0 or 1)
 DoDiscrByTightID 1 
 ```
+
+## Photon_info.in
+
+### Updated available selections (Last update: September 28, 2021)
+Before this update, the `Photon_info.in` config file used to be empty. Now, it is possible to apply selections on photons and they have been updated in this file. The structure is similar to `Electron_info.in`, including some selections which are relevant to photons. 
 
 ## Jet_info.in
 

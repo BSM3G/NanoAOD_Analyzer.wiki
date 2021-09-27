@@ -350,7 +350,17 @@ For the decay modes, all numbers between 0 and 15 are considered (this is a pair
 ***
 
 # Particle definition
-The usage of these configuration files remains the same for Electrons, Muons and FatJets. Below the changes to the `Tau_info.in` and `Jet_info.in` files.
+The latest changes to the Particle configuration files are described below:
+
+## Muon_info.in
+### Loose and Medium Muon POG recommended IDs (Last update: September 28, 2021)
+Two new flags have been added to apply either of these ID requirements to muons: `DoDiscrByLooseID` and `DoDiscrByMediumID`.
+```
+DoDiscrBySoftID 0 
+DoDiscrByLooseID 0 # (0 or 1)
+DoDiscrByMediumID 0 # (0 or 1)
+DoDiscrByTightID 1 
+```
 
 ## Jet_info.in
 

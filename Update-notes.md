@@ -1,5 +1,14 @@
 In this page, you can find information on what has changed in each version of the main Analyzer framework. We will keep track of the changes by the most recent date the master branch was updated.
 
+## Update: September 28, 2021.
+
+### New features
+* **Included Loose and Medium PF muon IDs**: The Muon POG recommended loose and medium IDs are now included (besides the existing tight and soft muon IDs). In order to use any of these, you need to include the corresponding flags in `Muon_info.in`, described [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#muon_infoin).
+* **Included functions to apply cuts in photons**: There is a new function that takes care of applying selections to photons, similarly to what is done for electrons, muons and taus. The `Photon_info.in` config file is updated and **must be updated** if running this version of the code to avoid any crashes. The structure is similar to `Electron_info.in`. In `Cuts.in` new cutflow flags related to photons are included, see [here](https://github.com/VandyHEP/NanoAOD_Analyzer/wiki/Configuration-files#photon-multiplicity-cuts-last-update-september-28-2021).
+* **Updated `SignalMC_info.in` config file**: the changes in this file are related to the newest filtering scheme for **VBF SUSY signal MC samples**. Though it is not relevant to all analyses, **the new code needs the updated version of this file in order to run properly**.   
+
+***
+
 ## Update: June 3, 2021.
 
 ### New features
@@ -12,6 +21,8 @@ In this page, you can find information on what has changed in each version of th
  * Fixed MET xy-shift corrections for 2018 data.
  * Fixed line of code in which the mother particle ID requirement at gen-level was incorrectly applied. 
 
+***
+
 ## Update: March 15, 2021.
 
 ### New features
@@ -23,6 +34,8 @@ In this page, you can find information on what has changed in each version of th
 ### Fixes
 * Revised propagation of JECs to raw MET to obtain type-I MET, removing muons from jets before correcting jet energy scale. 
 * Revised propagation of JERCs to type-I MET, removing muons from jets before correcting jet energy resolution.
+
+***
 
 ## Update: February 1, 2021.
 
@@ -38,6 +51,8 @@ In this page, you can find information on what has changed in each version of th
 * Changed name of flag `DiscrByDPhi1` and `Dphi1CutMet` for `DiscrByDPhiMet` and `DPhiMetCut`, respectively in `Jet_info.in`. This flag can be used in any of the jet categories present in this config file. 
 * Added new flag to reject dijet pairs where both jets lie on the forward region of the detector, with possibility of selecting the eta range denominated as forward.
 
+***
+
 ## Update: September 28, 2020.
 
 ### New features
@@ -50,14 +65,15 @@ In this page, you can find information on what has changed in each version of th
 * Definition of tau ID SF modules done only if the corresponding flag in `Run_info.in` is activated.
 * b-tagging SFs are now applied only to b-jets that have a matching b-jet at gen-level.
 
+***
+
 ## Update: August 7, 2020.
 
 ### New features
 * Implemented tau ID as well as anti-lepton discriminator scale factors for MVA and Deep Tau IDs, based on the [official tool](https://github.com/cms-tau-pog/TauIDSFs) from the CMS Tau POG. The SFs are activated in the `Run_info.in` config file.
 * Tau energy scale corrections were reimplemented. These can be activated in the `Tau_info.in` config file. 
 
-### Fixes
-* No fixes this time.
+***
 
 ## Update: June 26, 2020.
 
@@ -74,6 +90,8 @@ In this page, you can find information on what has changed in each version of th
 * Updated Hist_entries.in to include several distributions related to cos(dPhi) for dilepton combinations.
 * Improved function that calculates the dilepton mass deltaPt, which takes as arguments the rest masses of the leptons according to their flavors (hard-coded before for electron tau combinations, now it's automatically assigned by reading the lepton type).
 
+***
+
 ## Update: June 16, 2020.
 
 ### New features
@@ -83,6 +101,8 @@ In this page, you can find information on what has changed in each version of th
 * Removed a line that reloaded the JECs text files after the first initialization and would set them up for 2016.
 * For systematics studies, the particle collections for each systematic shift are now properly updated. 
 * The "orig" folder for systematics studies is now filled as well as the Events and NVertices histograms in each systematics folder.
+
+***
 
 ## Update: June 4, 2020.
 
@@ -95,14 +115,15 @@ In this page, you can find information on what has changed in each version of th
 * Fixed a bug related to closing the output ROOT file after analyzing all events.
 * Updated electron isolation branch names to match the latest ones available in NanoAODv6.
 
+***
+
 ## Update: May 31, 2020.
 
 ### New features
 * Integrated a new function to apply jet energy corrections and jet energy resolution effects to AK4 jets (applyJetEnergyCorrections). These corrections are propagated to MET as well.
 * New jet veto for 2017 data and MC corresponding to the MET recipe v2 recommended to mitigate the EE noise issue. This is reflected as a new option in the Jet_info.in configuration file.
 
-### Fixes
-* No fixes this time. 
+***
 
 ## Update: May 17, 2020.
 
